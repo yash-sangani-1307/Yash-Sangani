@@ -10,11 +10,13 @@
 {
   "current": {
     "logo_width": 90,
-    "type_header_font": "bricolage_grotesque_n4",
+    "type_header_font": "bricolage_grotesque_n8",
     "heading_scale": 100,
-    "type_body_font": "cabin_n5",
+    "type_body_font": "cabin_n4",
     "body_scale": 100,
-    "page_width": 1200,
+    "page_width": 1276,
+    "page_padding_horizontal": 18,
+    "page_padding_horizontal_mobile": 18,
     "spacing_sections": 0,
     "spacing_grid_horizontal": 8,
     "spacing_grid_vertical": 8,
@@ -121,7 +123,7 @@
     "predictive_search_show_vendor": false,
     "predictive_search_show_price": false,
     "currency_code_enabled": true,
-    "cart_type": "notification",
+    "cart_type": "drawer",
     "show_vendor": false,
     "show_cart_note": false,
     "cart_drawer_collection": "",
@@ -145,13 +147,16 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#ffffff",
+          "background": "#f6f3ed",
           "background_gradient": "",
-          "text": "#121212",
-          "button": "#121212",
+          "text": "#292a26",
+          "button": "#292a26",
+          "button_hover": "#777a67",
           "button_label": "#ffffff",
-          "secondary_button_label": "#121212",
-          "shadow": "#121212"
+          "secondary_button_bg": "#e4ded3",
+          "secondary_button_hover": "#d8d2c7",
+          "secondary_button_label": "#292a26",
+          "shadow": "#e4ded3"
         }
       },
       "scheme-2": {
@@ -160,7 +165,10 @@
           "background_gradient": "",
           "text": "#121212",
           "button": "#121212",
+          "button_hover": "#2c2c2c",
           "button_label": "#f3f3f3",
+          "secondary_button_bg": "#e4ded3",
+          "secondary_button_hover": "#d6d0c4",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
         }
@@ -171,7 +179,10 @@
           "background_gradient": "",
           "text": "#ffffff",
           "button": "#ffffff",
+          "button_hover": "#2c2c2c",
           "button_label": "#000000",
+          "secondary_button_bg": "#e4ded3",
+          "secondary_button_hover": "#d6d0c4",
           "secondary_button_label": "#ffffff",
           "shadow": "#121212"
         }
@@ -182,7 +193,10 @@
           "background_gradient": "",
           "text": "#ffffff",
           "button": "#ffffff",
+          "button_hover": "#2c2c2c",
           "button_label": "#121212",
+          "secondary_button_bg": "#e4ded3",
+          "secondary_button_hover": "#d6d0c4",
           "secondary_button_label": "#ffffff",
           "shadow": "#121212"
         }
@@ -193,7 +207,10 @@
           "background_gradient": "",
           "text": "#ffffff",
           "button": "#ffffff",
+          "button_hover": "#2c2c2c",
           "button_label": "#334fb4",
+          "secondary_button_bg": "#e4ded3",
+          "secondary_button_hover": "#d6d0c4",
           "secondary_button_label": "#ffffff",
           "shadow": "#121212"
         }
