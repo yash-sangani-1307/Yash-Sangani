@@ -1,0 +1,668 @@
+{{ 'new-hero-banner.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign hero_bg = section.settings.color_scheme.settings.background
+  assign hero_color = section.settings.color_scheme.settings.text
+  assign hero_muted = hero_color
+  if section.settings.use_custom_colors
+    assign hero_bg = section.settings.background_color
+    assign hero_color = section.settings.text_color
+    assign hero_muted = section.settings.muted_text_color
+  endif
+
+  assign primary_btn_bg = section.settings.color_scheme.settings.button
+  assign primary_btn_hover = section.settings.color_scheme.settings.button_hover | default: primary_btn_bg
+  assign primary_btn_color = section.settings.color_scheme.settings.button_label
+
+  assign secondary_btn_bg = section.settings.color_scheme.settings.secondary_button_bg | default: section.settings.color_scheme.settings.background
+  assign secondary_btn_hover = section.settings.color_scheme.settings.secondary_button_hover | default: secondary_btn_bg
+  assign secondary_btn_color = section.settings.color_scheme.settings.secondary_button_label
+-%}
+
+<section
+  id="lh-hero-{{ section.id }}"
+  class="lh-hero"
+  style="
+    --lh-hero-bg: {{ hero_bg }};
+    --lh-hero-color: {{ hero_color }};
+    --lh-hero-muted-color: {{ hero_muted }};
+    --lh-hero-backdrop: {{ section.settings.arch_backdrop_color }};
+    --lh-hero-card-bg: {{ section.settings.card_bg_color }};
+    --lh-hero-card-color: {{ section.settings.card_text_color }};
+    --lh-hero-pt-desktop: {{ section.settings.padding_top_desktop }}px;
+    --lh-hero-pb-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --lh-hero-pt-mobile: {{ section.settings.padding_top_mobile }}px;
+    --lh-hero-pb-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --lh-hero-gap-desktop: {{ section.settings.column_gap_desktop }}px;
+    --lh-hero-media-max: {{ section.settings.image_max_width }}px;
+  "
+>
+  <div class="lh-hero__container">
+    <div class="lh-hero__grid">
+      <div class="lh-hero__content">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'badge' -%}
+              {%- if block.settings.text != blank -%}
+                <div
+                  class="lh-hero__badge"
+                  style="
+                    --lh-hero-badge-bg: {{ block.settings.badge_bg }};
+                    --lh-hero-badge-color: {{ block.settings.badge_text_color }};
+                  "
+                  {{ block.shopify_attributes }}
+                >
+                  {{ block.settings.text | escape }}
+                </div>
+              {%- endif -%}
+
+            {%- when 'heading' -%}
+              {%- if block.settings.heading != blank -%}
+                <h2
+                  class="lh-hero__heading"
+                  style="
+                    --lh-hero-title-desktop: {{ block.settings.size_desktop }}px;
+                    --lh-hero-title-mobile: {{ block.settings.size_mobile }}px;
+                  "
+                  {{ block.shopify_attributes }}
+                >
+                  {{ block.settings.heading | escape }}
+                </h2>
+              {%- endif -%}
+
+            {%- when 'text' -%}
+              {%- if block.settings.text != blank -%}
+                <div
+                  class="lh-hero__text"
+                  style="
+                    --lh-hero-text-desktop: {{ block.settings.size_desktop }}px;
+                    --lh-hero-text-mobile: {{ block.settings.size_mobile }}px;
+                  "
+                  {{ block.shopify_attributes }}
+                >
+                  {{ block.settings.text }}
+                </div>
+              {%- endif -%}
+
+            {%- when 'button' -%}
+              {%- if block.settings.label != blank -%}
+                {%- liquid
+                  if block.settings.button_style == 'secondary'
+                    assign btn_bg = secondary_btn_bg
+                    assign btn_hover = secondary_btn_hover
+                    assign btn_color = secondary_btn_color
+                  else
+                    assign btn_bg = primary_btn_bg
+                    assign btn_hover = primary_btn_hover
+                    assign btn_color = primary_btn_color
+                  endif
+                -%}
+                <div class="lh-hero__cta-wrap" {{ block.shopify_attributes }}>
+                  <a
+                    href="{{ block.settings.link | default: '#featured-product' }}"
+                    class="lh-hero__cta"
+                    style="
+                      --lh-hero-btn-bg: {{ btn_bg }};
+                      --lh-hero-btn-hover-bg: {{ btn_hover }};
+                      --lh-hero-btn-color: {{ btn_color }};
+                    "
+                  >
+                    <span>{{ block.settings.label | escape }}</span>
+                    <span class="lh-hero__cta-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <path d="M3 8h10"/>
+                        <path d="M9 4l4 4-4 4"/>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              {%- endif -%}
+
+            {%- when 'stats' -%}
+              <div
+                class="lh-hero__stats"
+                style="
+                  --lh-hero-stat-val-desktop: {{ block.settings.value_size_desktop }}px;
+                  --lh-hero-stat-val-mobile: {{ block.settings.value_size_mobile }}px;
+                "
+                {{ block.shopify_attributes }}
+              >
+                {%- if block.settings.stat_1_value != blank or block.settings.stat_1_label != blank -%}
+                  <div class="lh-hero__stat">
+                    {%- if block.settings.stat_1_value != blank -%}
+                      <span class="lh-hero__stat-value">{{ block.settings.stat_1_value | escape }}</span>
+                    {%- endif -%}
+                    {%- if block.settings.stat_1_label != blank -%}
+                      <span class="lh-hero__stat-label">{{ block.settings.stat_1_label | escape }}</span>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.stat_2_value != blank or block.settings.stat_2_label != blank -%}
+                  <div class="lh-hero__stat">
+                    {%- if block.settings.stat_2_value != blank -%}
+                      <span class="lh-hero__stat-value">{{ block.settings.stat_2_value | escape }}</span>
+                    {%- endif -%}
+                    {%- if block.settings.stat_2_label != blank -%}
+                      <span class="lh-hero__stat-label">{{ block.settings.stat_2_label | escape }}</span>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.stat_3_value != blank or block.settings.stat_3_label != blank -%}
+                  <div class="lh-hero__stat">
+                    {%- if block.settings.stat_3_value != blank -%}
+                      <span class="lh-hero__stat-value">{{ block.settings.stat_3_value | escape }}</span>
+                    {%- endif -%}
+                    {%- if block.settings.stat_3_label != blank -%}
+                      <span class="lh-hero__stat-label">{{ block.settings.stat_3_label | escape }}</span>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="lh-hero__media-col">
+        <div class="lh-hero__media-wrap">
+          {%- if section.settings.show_arch_backdrop -%}
+            <div class="lh-hero__arch-backdrop" aria-hidden="true"></div>
+          {%- endif -%}
+
+          <div class="lh-hero__arch">
+            {%- if section.settings.hero_image != blank -%}
+              {{
+                section.settings.hero_image
+                | image_url: width: 1200
+                | image_tag:
+                  class: 'lh-hero__img',
+                  alt: section.settings.hero_image.alt | default: 'Loomhaus hero banner',
+                  loading: 'eager',
+                  fetchpriority: 'high',
+                  widths: '400, 600, 800, 1000, 1200'
+              }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'lh-hero__placeholder' }}
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.show_floating_card -%}
+            {%- liquid
+              assign fc_product = section.settings.floating_product
+              assign fc_title = section.settings.floating_title
+              if fc_title == blank and fc_product != blank
+                assign fc_title = fc_product.title
+              endif
+              assign fc_image = section.settings.floating_image
+              if fc_image == blank and fc_product != blank
+                assign fc_image = fc_product.featured_image
+              endif
+              assign fc_url = section.settings.floating_link
+              if fc_url == blank and fc_product != blank
+                assign fc_url = fc_product.url
+              endif
+            -%}
+            {%- if fc_title != blank or fc_image != blank -%}
+              <a
+                href="{{ fc_url | default: '#' }}"
+                class="lh-hero__floating-card{% unless section.settings.show_floating_card_mobile %} lh-hero__floating-card--hide-mobile{% endunless %}"
+                {% if fc_product != blank %}
+                  data-lh-quickview-handle="{{ fc_product.handle }}"
+                {% endif %}
+              >
+                {%- if fc_image != blank -%}
+                  <span class="lh-hero__floating-thumb">
+                    {{
+                      fc_image
+                      | image_url: width: 160
+                      | image_tag:
+                        alt: fc_title | default: 'Featured product',
+                        loading: 'eager',
+                        widths: '88, 160'
+                    }}
+                  </span>
+                {%- endif -%}
+                <span class="lh-hero__floating-info">
+                  {%- if fc_title != blank -%}
+                    <span class="lh-hero__floating-title">{{ fc_title | escape }}</span>
+                  {%- endif -%}
+                  {%- if section.settings.floating_subtitle != blank -%}
+                    <span class="lh-hero__floating-sub">{{ section.settings.floating_subtitle | escape }}</span>
+                  {%- endif -%}
+                </span>
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "New Hero Banner",
+  "class": "lh-hero-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arch_backdrop",
+      "label": "Show decorative arch backdrop",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "arch_backdrop_color",
+      "label": "Arch backdrop color",
+      "default": "#E4DED3",
+      "visible_if": "{{ section.settings.show_arch_backdrop }}"
+    },
+    {
+      "type": "header",
+      "content": "Floating card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_floating_card",
+      "label": "Show floating card",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_floating_card_mobile",
+      "label": "Show floating card on mobile",
+      "default": false
+    },
+    {
+      "type": "product",
+      "id": "floating_product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "floating_image",
+      "label": "Custom thumbnail (optional)",
+      "visible_if": "{{ section.settings.show_floating_card }}"
+    },
+    {
+      "type": "text",
+      "id": "floating_title",
+      "label": "Custom title (optional)",
+      "default": "Yellow Wool Jumper",
+      "visible_if": "{{ section.settings.show_floating_card }}"
+    },
+    {
+      "type": "text",
+      "id": "floating_subtitle",
+      "label": "Subtitle",
+      "default": "Bestseller this week",
+      "visible_if": "{{ section.settings.show_floating_card }}"
+    },
+    {
+      "type": "url",
+      "id": "floating_link",
+      "label": "Custom link (optional)"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background",
+      "default": "#FFFFFF",
+      "visible_if": "{{ section.settings.show_floating_card }}"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card text color",
+      "default": "#292A26",
+      "visible_if": "{{ section.settings.show_floating_card }}"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_colors",
+      "label": "Override with custom colors",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#F6F3ED",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#292A26",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "muted_text_color",
+      "label": "Body text color",
+      "default": "#5B5B55",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "range",
+      "id": "image_max_width",
+      "label": "Image max width",
+      "min": 360,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 470
+    },
+    {
+      "type": "range",
+      "id": "column_gap_desktop",
+      "label": "Column gap",
+      "min": 24,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Top padding",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Bottom padding",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding",
+      "min": 12,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding",
+      "min": 12,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Badge text",
+          "default": "NEW SEASON · AUTUMN / WINTER"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg",
+          "label": "Badge background",
+          "default": "#777A67"
+        },
+        {
+          "type": "color",
+          "id": "badge_text_color",
+          "label": "Badge text color",
+          "default": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "The Winter Edit"
+        },
+        {
+          "type": "range",
+          "id": "size_desktop",
+          "label": "Desktop font size",
+          "min": 36,
+          "max": 96,
+          "step": 2,
+          "unit": "px",
+          "default": 68
+        },
+        {
+          "type": "range",
+          "id": "size_mobile",
+          "label": "Mobile font size",
+          "min": 28,
+          "max": 64,
+          "step": 2,
+          "unit": "px",
+          "default": 46
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description",
+          "default": "<p>Warm layers, honest fabrics and fits that work every day. Discover the pieces our community wears on repeat this season.</p>"
+        },
+        {
+          "type": "range",
+          "id": "size_desktop",
+          "label": "Desktop font size",
+          "min": 13,
+          "max": 22,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "size_mobile",
+          "label": "Mobile font size",
+          "min": 12,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Button label",
+          "default": "SHOP NOW"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary"
+            }
+          ],
+          "default": "primary"
+        }
+      ]
+    },
+    {
+      "type": "stats",
+      "name": "Stats row",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Stat 1"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_value",
+          "label": "Value",
+          "default": "4.8★"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_label",
+          "label": "Label",
+          "default": "2,000+ reviews"
+        },
+        {
+          "type": "header",
+          "content": "Stat 2"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_value",
+          "label": "Value",
+          "default": "100%"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_label",
+          "label": "Label",
+          "default": "organic cotton"
+        },
+        {
+          "type": "header",
+          "content": "Stat 3"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_value",
+          "label": "Value",
+          "default": "30 days"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_label",
+          "label": "Label",
+          "default": "free returns"
+        },
+        {
+          "type": "header",
+          "content": "Sizing"
+        },
+        {
+          "type": "range",
+          "id": "value_size_desktop",
+          "label": "Desktop value size",
+          "min": 18,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "value_size_mobile",
+          "label": "Mobile value size",
+          "min": 16,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 22
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Hero Banner",
+      "blocks": [
+        {
+          "type": "badge"
+        },
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "button"
+        },
+        {
+          "type": "stats"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,330 @@
+/* Dynamic custom hero banner styles (inherits theme fonts, page width, and color scheme tokens) */
+
+.lh-hero {
+  background-color: var(--lh-hero-bg);
+  color: var(--lh-hero-color);
+  width: 100%;
+  overflow-x: clip;
+}
+
+.lh-hero__container {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--lh-hero-pt-desktop, 56px) var(--page-padding-x, 24px) var(--lh-hero-pb-desktop, 64px);
+}
+
+.lh-hero__grid {
+  display: flex;
+  align-items: center;
+  gap: var(--lh-hero-gap-desktop, 80px);
+}
+
+/* Left Column */
+.lh-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 600px;
+}
+
+.lh-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--lh-hero-badge-bg, #777a67);
+  color: var(--lh-hero-badge-color, #ffffff);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.lh-hero__heading {
+  margin: 0 0 18px;
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: 700;
+  font-size: var(--lh-hero-title-desktop, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: inherit;
+}
+
+.lh-hero__text {
+  margin: 0 0 28px;
+  font-size: var(--lh-hero-text-desktop, 16px);
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--lh-hero-muted-color, inherit);
+  max-width: 460px;
+}
+
+.lh-hero__text p {
+  margin: 0;
+}
+
+.lh-hero__cta-wrap {
+  margin-bottom: 36px;
+}
+
+.lh-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  background-color: var(--lh-hero-btn-bg);
+  color: var(--lh-hero-btn-color);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.lh-hero__cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.22s ease;
+}
+
+.lh-hero__cta:hover {
+  transform: translateY(-2px);
+  background-color: var(--lh-hero-btn-hover-bg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.lh-hero__cta:hover .lh-hero__cta-arrow {
+  transform: translateX(4px);
+}
+
+.lh-hero__cta:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Stats Row */
+.lh-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px 38px;
+}
+
+.lh-hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lh-hero__stat-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: 700;
+  font-size: var(--lh-hero-stat-val-desktop, 24px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.lh-hero__stat-label {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--lh-hero-muted-color, inherit);
+}
+
+/* Right Column: Arch Image + Backdrop + Floating Card */
+.lh-hero__media-col {
+  width: calc(100% - 600px);
+  display: flex;
+  justify-content: center;
+}
+
+.lh-hero__media-wrap {
+  position: relative;
+  width: 100%;
+  max-width: var(--lh-hero-media-max, 470px);
+}
+
+.lh-hero__arch-backdrop {
+  position: absolute;
+  top: 26px;
+  right: -26px;
+  bottom: 18px;
+  left: 34px;
+  background-color: var(--lh-hero-backdrop, #e4ded3);
+  border-radius: 999px 999px 18px 18px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lh-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.lh-hero__placeholder {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background-color: #dfd9ce;
+}
+
+/* Floating Product Card */
+.lh-hero__floating-card {
+  position: absolute;
+  left: -46px;
+  bottom: 42px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px 10px 10px;
+  min-width: 215px;
+  max-width: 265px;
+  background-color: var(--lh-hero-card-bg, #ffffff);
+  color: var(--lh-hero-card-color, #292a26);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(20, 20, 18, 0.12);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lh-hero__floating-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(20, 20, 18, 0.16);
+}
+
+.lh-hero__floating-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #f3f0ea;
+}
+
+.lh-hero__floating-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lh-hero__floating-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lh-hero__floating-title {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.25;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lh-hero__floating-sub {
+  font-size: 11px;
+  line-height: 1.3;
+  opacity: 0.72;
+}
+
+@media screen and (max-width: 991px) {
+  .lh-hero__container {
+    padding: var(--lh-hero-pt-mobile, 28px) var(--page-padding-x-mobile, 16px) var(--lh-hero-pb-mobile, 36px);
+  }
+
+  .lh-hero__grid {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .lh-hero__content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .lh-hero__media-col {
+    width: 100%;
+  }
+
+  .lh-hero__badge {
+    margin-bottom: 16px;
+  }
+
+  .lh-hero__heading {
+    font-size: var(--lh-hero-title-mobile, 46px);
+    margin-bottom: 14px;
+  }
+
+  .lh-hero__text {
+    font-size: var(--lh-hero-text-mobile, 15px);
+    margin-bottom: 22px;
+    max-width: 100%;
+  }
+
+  .lh-hero__cta-wrap {
+    width: 100%;
+    margin-bottom: 26px;
+  }
+
+  .lh-hero__cta {
+    width: 100%;
+    padding: 15px 24px;
+  }
+
+  .lh-hero__stats {
+    width: 100%;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .lh-hero__stat-value {
+    font-size: var(--lh-hero-stat-val-mobile, 22px);
+  }
+
+  .lh-hero__media-col {
+    justify-content: center;
+  }
+
+  .lh-hero__media-wrap {
+    max-width: 100%;
+    padding-right: 12px;
+  }
+
+  .lh-hero__arch-backdrop {
+    top: 20px;
+    right: 0;
+    bottom: 14px;
+    left: 24px;
+  }
+
+  .lh-hero__floating-card {
+    left: 12px;
+    bottom: 20px;
+  }
+
+  .lh-hero__floating-card--hide-mobile {
+    display: none;
+  }
+}
