@@ -1,0 +1,481 @@
+{{ 'new-announcement-bar.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign desktop_anim = section.settings.animation_type | default: 'static'
+  assign mobile_anim = section.settings.mobile_animation_type | default: 'slider'
+  assign needs_slider_js = false
+  if desktop_anim == 'slider' or mobile_anim == 'slider'
+    assign needs_slider_js = true
+  endif
+-%}
+
+{%- if needs_slider_js -%}
+  <script src="{{ 'new-announcement-bar.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if section.blocks.size > 0 -%}
+  {%- liquid
+    assign ann_bg = section.settings.color_scheme.settings.background
+    assign ann_color = section.settings.color_scheme.settings.text
+    assign ann_sep_color = ann_color
+    if section.settings.use_custom_colors
+      assign ann_bg = section.settings.background_color
+      assign ann_color = section.settings.text_color
+      assign ann_sep_color = section.settings.separator_color
+    endif
+  -%}
+  <div
+    id="lh-announcement-{{ section.id }}"
+    class="lh-announcement{% if section.settings.infinite_pause_on_hover %} lh-announcement--pause-hover{% endif %}"
+    role="region"
+    aria-label="Announcement"
+    style="
+      --lh-ann-bg: {{ ann_bg }};
+      --lh-ann-color: {{ ann_color }};
+      --lh-ann-sep-color: {{ ann_sep_color }};
+      --lh-ann-size-desktop: {{ section.settings.font_size_desktop }}px;
+      --lh-ann-size-mobile: {{ section.settings.font_size_mobile }}px;
+      --lh-ann-py: {{ section.settings.padding_vertical }}px;
+      --lh-ann-py-mobile: {{ section.settings.padding_vertical_mobile }}px;
+      --lh-ann-gap-desktop: {{ section.settings.gap_desktop }}px;
+      --lh-ann-gap-mobile: {{ section.settings.gap_mobile }}px;
+      --lh-ann-marquee-speed: {{ section.settings.infinite_speed }}s;
+      --lh-ann-marquee-speed-mobile: {{ section.settings.mobile_infinite_speed }}s;
+      --lh-ann-fade-ms: {{ section.settings.slider_fade_duration }}ms;
+      --lh-ann-fade-ms-mobile: {{ section.settings.mobile_slider_fade_duration }}ms;
+    "
+  >
+    <div class="lh-announcement__view lh-announcement__view--desktop">
+      {%- case desktop_anim -%}
+        {%- when 'infinite' -%}
+          <div class="lh-announcement__marquee">
+            <div class="lh-announcement__track">
+              {%- for half in (1..2) -%}
+                <div class="lh-announcement__group"{% if half == 2 %} aria-hidden="true"{% endif %}>
+                  {%- for repeat in (1..3) -%}
+                    {%- for block in section.blocks -%}
+                      {%- if block.settings.text != blank -%}
+                        <div
+                          class="lh-announcement__item"
+                          {% if half == 1 and repeat == 1 %}{{ block.shopify_attributes }}{% endif %}
+                        >
+                          <span class="lh-announcement__separator" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4.73191 9.984C4.63658 9.42067 4.38525 8.814 3.97791 8.164C3.57058 7.50533 2.98991 6.89433 2.23591 6.331C1.49058 5.76767 0.745247 5.408 -8.58903e-05 5.252V4.706C0.736581 4.53267 1.44291 4.212 2.11891 3.744C2.80358 3.26733 3.37558 2.69533 3.83491 2.028C4.30291 1.34333 4.60191 0.667333 4.73191 -4.76837e-07H5.27791C5.35591 0.433332 5.51191 0.879666 5.74591 1.339C5.97991 1.78967 6.27891 2.223 6.64291 2.639C7.01558 3.04633 7.43158 3.41467 7.89091 3.744C8.57558 4.22933 9.27325 4.55 9.98392 4.706V5.252C9.50725 5.34733 9.01325 5.54233 8.50191 5.837C7.99925 6.13167 7.53125 6.48267 7.09791 6.89C6.66458 7.28867 6.30925 7.709 6.03191 8.151C5.62458 8.801 5.37325 9.412 5.27791 9.984H4.73191Z" fill="currentColor"/>
+                            </svg>
+
+                          </span>
+                          {%- if block.settings.link != blank -%}
+                            <a
+                              href="{{ block.settings.link }}"
+                              class="lh-announcement__link"
+                              {% if half == 2 %}tabindex="-1"{% endif %}
+                            >
+                              {{ block.settings.text | escape }}
+                            </a>
+                          {%- else -%}
+                            <span class="lh-announcement__text">
+                              {{ block.settings.text | escape }}
+                            </span>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endfor -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+
+        {%- when 'slider' -%}
+          <div
+            class="lh-announcement__slider"
+            data-ann-slider
+            data-slider-interval="{{ section.settings.slider_interval }}"
+            aria-live="polite"
+          >
+            {%- for block in section.blocks -%}
+              {%- if block.settings.text != blank -%}
+                <div
+                  class="lh-announcement__slide{% if forloop.first %} is-active{% endif %}"
+                  data-ann-slide
+                  aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+                  {{ block.shopify_attributes }}
+                >
+                  {%- if block.settings.link != blank -%}
+                    <a href="{{ block.settings.link }}" class="lh-announcement__link">
+                      {{ block.settings.text | escape }}
+                    </a>
+                  {%- else -%}
+                    <span class="lh-announcement__text">
+                      {{ block.settings.text | escape }}
+                    </span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+        {%- else -%}
+          <div class="lh-announcement__inner">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.text != blank -%}
+                <div class="lh-announcement__item" {{ block.shopify_attributes }}>
+                  {%- unless forloop.first -%}
+                    <span class="lh-announcement__separator" aria-hidden="true">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4.73191 9.984C4.63658 9.42067 4.38525 8.814 3.97791 8.164C3.57058 7.50533 2.98991 6.89433 2.23591 6.331C1.49058 5.76767 0.745247 5.408 -8.58903e-05 5.252V4.706C0.736581 4.53267 1.44291 4.212 2.11891 3.744C2.80358 3.26733 3.37558 2.69533 3.83491 2.028C4.30291 1.34333 4.60191 0.667333 4.73191 -4.76837e-07H5.27791C5.35591 0.433332 5.51191 0.879666 5.74591 1.339C5.97991 1.78967 6.27891 2.223 6.64291 2.639C7.01558 3.04633 7.43158 3.41467 7.89091 3.744C8.57558 4.22933 9.27325 4.55 9.98392 4.706V5.252C9.50725 5.34733 9.01325 5.54233 8.50191 5.837C7.99925 6.13167 7.53125 6.48267 7.09791 6.89C6.66458 7.28867 6.30925 7.709 6.03191 8.151C5.62458 8.801 5.37325 9.412 5.27791 9.984H4.73191Z" fill="currentColor"/>
+                      </svg>
+
+                    </span>
+                  {%- endunless -%}
+
+                  {%- if block.settings.link != blank -%}
+                    <a href="{{ block.settings.link }}" class="lh-announcement__link">
+                      {{ block.settings.text | escape }}
+                    </a>
+                  {%- else -%}
+                    <span class="lh-announcement__text">
+                      {{ block.settings.text | escape }}
+                    </span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+      {%- endcase -%}
+    </div>
+
+    <div class="lh-announcement__view lh-announcement__view--mobile">
+      {%- if mobile_anim == 'infinite' -%}
+        <div class="lh-announcement__marquee">
+          <div class="lh-announcement__track">
+            {%- for half in (1..2) -%}
+              <div class="lh-announcement__group"{% if half == 2 %} aria-hidden="true"{% endif %}>
+                {%- for repeat in (1..3) -%}
+                  {%- for block in section.blocks -%}
+                    {%- if block.settings.text != blank -%}
+                      <div class="lh-announcement__item">
+                        <span class="lh-announcement__separator" aria-hidden="true">
+                          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M4.73191 9.984C4.63658 9.42067 4.38525 8.814 3.97791 8.164C3.57058 7.50533 2.98991 6.89433 2.23591 6.331C1.49058 5.76767 0.745247 5.408 -8.58903e-05 5.252V4.706C0.736581 4.53267 1.44291 4.212 2.11891 3.744C2.80358 3.26733 3.37558 2.69533 3.83491 2.028C4.30291 1.34333 4.60191 0.667333 4.73191 -4.76837e-07H5.27791C5.35591 0.433332 5.51191 0.879666 5.74591 1.339C5.97991 1.78967 6.27891 2.223 6.64291 2.639C7.01558 3.04633 7.43158 3.41467 7.89091 3.744C8.57558 4.22933 9.27325 4.55 9.98392 4.706V5.252C9.50725 5.34733 9.01325 5.54233 8.50191 5.837C7.99925 6.13167 7.53125 6.48267 7.09791 6.89C6.66458 7.28867 6.30925 7.709 6.03191 8.151C5.62458 8.801 5.37325 9.412 5.27791 9.984H4.73191Z" fill="currentColor"/>
+                          </svg>
+
+                        </span>
+                        {%- if block.settings.link != blank -%}
+                          <a
+                            href="{{ block.settings.link }}"
+                            class="lh-announcement__link"
+                            {% if half == 2 %}tabindex="-1"{% endif %}
+                          >
+                            {{ block.settings.text | escape }}
+                          </a>
+                        {%- else -%}
+                          <span class="lh-announcement__text">
+                            {{ block.settings.text | escape }}
+                          </span>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endfor -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- else -%}
+        <div
+          class="lh-announcement__slider"
+          data-ann-slider
+          data-slider-interval="{{ section.settings.mobile_slider_interval }}"
+          aria-live="polite"
+        >
+          {%- for block in section.blocks -%}
+            {%- if block.settings.text != blank -%}
+              <div
+                class="lh-announcement__slide{% if forloop.first %} is-active{% endif %}"
+                data-ann-slide
+                aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+              >
+                {%- if block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}" class="lh-announcement__link">
+                    {{ block.settings.text | escape }}
+                  </a>
+                {%- else -%}
+                  <span class="lh-announcement__text">
+                    {{ block.settings.text | escape }}
+                  </span>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "New Announcement Bar",
+  "max_blocks": 6,
+  "class": "lh-announcement-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-4"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_colors",
+      "label": "Override with custom colors",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Custom background color",
+      "default": "#1F1E1B",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Custom text color",
+      "default": "#FAF8F5",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "separator_color",
+      "label": "Separator star color",
+      "default": "#D6D0C7",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "select",
+      "id": "animation_type",
+      "label": "Animation",
+      "options": [
+        {
+          "value": "static",
+          "label": "Static"
+        },
+        {
+          "value": "infinite",
+          "label": "Infinite"
+        },
+        {
+          "value": "slider",
+          "label": "Slider"
+        }
+      ],
+      "default": "static"
+    },
+    {
+      "type": "range",
+      "id": "infinite_speed",
+      "label": "Infinite scroll duration",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "default": 24,
+      "visible_if": "{{ section.settings.animation_type == 'infinite' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "infinite_pause_on_hover",
+      "label": "Pause on hover",
+      "default": true,
+      "visible_if": "{{ section.settings.animation_type == 'infinite' }}"
+    },
+    {
+      "type": "range",
+      "id": "slider_interval",
+      "label": "Slide interval",
+      "min": 2,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "default": 5,
+      "visible_if": "{{ section.settings.animation_type == 'slider' }}"
+    },
+    {
+      "type": "range",
+      "id": "slider_fade_duration",
+      "label": "Fade duration",
+      "min": 200,
+      "max": 1200,
+      "step": 100,
+      "unit": "ms",
+      "default": 400,
+      "visible_if": "{{ section.settings.animation_type == 'slider' }}"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "label": "Font size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "gap_desktop",
+      "label": "Item gap",
+      "min": 8,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical",
+      "label": "Vertical padding",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 9
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "select",
+      "id": "mobile_animation_type",
+      "label": "Animation",
+      "options": [
+        {
+          "value": "infinite",
+          "label": "Infinite"
+        },
+        {
+          "value": "slider",
+          "label": "Slider"
+        }
+      ],
+      "default": "slider"
+    },
+    {
+      "type": "range",
+      "id": "mobile_infinite_speed",
+      "label": "Infinite scroll duration",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "default": 24,
+      "visible_if": "{{ section.settings.mobile_animation_type == 'infinite' }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_slider_interval",
+      "label": "Slide interval",
+      "min": 2,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "default": 5,
+      "visible_if": "{{ section.settings.mobile_animation_type == 'slider' }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_slider_fade_duration",
+      "label": "Fade duration",
+      "min": 200,
+      "max": 1200,
+      "step": 100,
+      "unit": "ms",
+      "default": 400,
+      "visible_if": "{{ section.settings.mobile_animation_type == 'slider' }}"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Font size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Item gap",
+      "min": 6,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical_mobile",
+      "label": "Vertical padding",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 9
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free shipping on orders over ₹999"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Announcement Bar",
+      "blocks": [
+        {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping on orders over ₹999"
+          }
+        },
+        {
+          "type": "announcement",
+          "settings": {
+            "text": "Use code LOOM10 for 10% off your first order"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
