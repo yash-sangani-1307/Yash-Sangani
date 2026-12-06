@@ -4,12 +4,11 @@
 {%- liquid
   assign hdr_bg = section.settings.color_scheme.settings.background
   assign hdr_color = section.settings.color_scheme.settings.text
-  assign hdr_border = 'rgba(0, 0, 0, 0.08)'
+  assign hdr_border = section.settings.border_color
   assign hdr_tagline_color = hdr_color
   if section.settings.use_custom_colors
     assign hdr_bg = section.settings.background_color
     assign hdr_color = section.settings.text_color
-    assign hdr_border = section.settings.border_color
     assign hdr_tagline_color = section.settings.tagline_color
   endif
 
@@ -26,7 +25,7 @@
 
 <header
   id="lh-header-{{ section.id }}"
-  class="lh-header{% if section.settings.enable_sticky %} lh-header--sticky{% endif %}"
+  class="lh-header{% if section.settings.enable_sticky %} lh-header--sticky{% endif %}{% if section.settings.show_border_top %} lh-header--border-top{% endif %}{% if section.settings.show_border_bottom %} lh-header--border-bottom{% endif %}"
   data-lh-header
   style="
     --lh-hdr-bg: {{ hdr_bg }};
@@ -245,11 +244,23 @@
       "visible_if": "{{ section.settings.use_custom_colors }}"
     },
     {
+      "type": "checkbox",
+      "id": "show_border_top",
+      "label": "Show top border",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border_bottom",
+      "label": "Show bottom border",
+      "default": true
+    },
+    {
       "type": "color",
       "id": "border_color",
-      "label": "Bottom border color",
+      "label": "Border color",
       "default": "#E8E3DA",
-      "visible_if": "{{ section.settings.use_custom_colors }}"
+      "visible_if": "{{ section.settings.show_border_top or section.settings.show_border_bottom }}"
     },
     {
       "type": "color",
