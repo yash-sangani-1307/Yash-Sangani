@@ -1,1 +1,94 @@
-{"name":"t:sections.footer.name","type":"footer","sections":{"footer":{"type":"footer","settings":{"color_scheme":"scheme-1","newsletter_enable":true,"newsletter_heading":"Subscribe to our emails","enable_follow_on_shop":true,"show_social":true,"enable_country_selector":true,"enable_language_selector":true,"payment_enable":true,"show_policy":true,"margin_top":0,"padding_top":36,"padding_bottom":36}}},"order":["footer"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "new_footer_GzRrxJ": {
+      "type": "new-footer",
+      "blocks": {
+        "brand_YHdncT": {
+          "type": "brand",
+          "settings": {
+            "logo_type": "text",
+            "logo_text": "Loomhaus",
+            "logo_width": 140,
+            "tagline": "Clothes made to be worn for years, not seasons."
+          }
+        },
+        "link_list_68Dk78": {
+          "type": "link_list",
+          "settings": {
+            "heading": "SHOP",
+            "menu": "shop"
+          }
+        },
+        "link_list_V73DfA": {
+          "type": "link_list",
+          "settings": {
+            "heading": "HELP",
+            "menu": "help"
+          }
+        }
+      },
+      "block_order": [
+        "brand_YHdncT",
+        "link_list_68Dk78",
+        "link_list_V73DfA"
+      ],
+      "name": "New Footer",
+      "settings": {
+        "color_scheme": "",
+        "use_custom_colors": false,
+        "custom_bg": "#292a26",
+        "custom_color": "#f6f3ed",
+        "brand_font": "var(--font-primary)",
+        "tagline_font": "var(--font-secondary)",
+        "heading_font": "var(--font-secondary)",
+        "link_font": "var(--font-secondary)",
+        "brand_size": 30,
+        "tagline_size": 14,
+        "heading_size": 13,
+        "link_size": 14,
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "brand_size_mobile": 26,
+        "tagline_size_mobile": 13,
+        "heading_size_mobile": 13,
+        "link_size_mobile": 14,
+        "menu_gap_mobile": 32,
+        "padding_top_mobile": 36,
+        "padding_bottom_mobile": 36
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "new_footer_GzRrxJ",
+    "footer"
+  ]
+}
