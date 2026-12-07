@@ -1,0 +1,165 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme.settings
+  assign cd_color = scheme.text
+
+  if section.settings.button_style == 'secondary'
+    assign btn_bg = scheme.secondary_button_bg | default: scheme.background
+    assign btn_hover = scheme.secondary_button_hover | default: btn_bg
+    assign btn_color = scheme.secondary_button_label
+  else
+    assign btn_bg = scheme.button
+    assign btn_hover = scheme.button_hover | default: btn_bg
+    assign btn_color = scheme.button_label
+  endif
+
+  assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0
+  assign overlay_rgb = section.settings.overlay_color
+  assign overlay_color = 'rgba(' | append: overlay_rgb.red | append: ', ' | append: overlay_rgb.green | append: ', ' | append: overlay_rgb.blue | append: ', ' | append: overlay_alpha | append: ')'
+
+  assign auto_product = section.settings.auto_product
+  if auto_product == blank
+    assign auto_product = all_products['dark-winter-jacket']
+  endif
+
+  assign auto_variant = nil
+  if auto_product != blank
+    for v in auto_product.variants
+      assign opts_down = v.options | join: '|' | downcase
+      if opts_down contains 'black' and opts_down contains 'm' and v.available
+        assign auto_variant = v
+        break
+      endif
+    endfor
+    if auto_variant == blank
+      assign auto_variant = auto_product.selected_or_first_available_variant
+    endif
+  endif
+-%}
+
+{{ 'new-cart-drawer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'new-cart-drawer.js' | asset_url }}" defer="defer"></script>
+
+<style>
+  #shopify-section-{{ section.id }},
+  #LhCartDrawer-{{ section.id }} {
+    --lh-cd-bg: {{ section.settings.drawer_bg }};
+    --lh-cd-color: {{ cd_color }};
+    --lh-cd-border: {{ section.settings.border_color }};
+    --lh-cd-overlay: {{ overlay_color }};
+    --lh-cd-badge-bg: {{ section.settings.badge_bg }};
+    --lh-cd-badge-color: {{ section.settings.badge_color }};
+    --lh-cd-btn-bg: {{ btn_bg }};
+    --lh-cd-btn-hover-bg: {{ btn_hover }};
+    --lh-cd-btn-color: {{ btn_color }};
+    --lh-cd-heading-font: {{ section.settings.heading_font }};
+    --lh-cd-body-font: {{ section.settings.body_font }};
+  }
+</style>
+
+<div
+  class="lh-cd"
+  id="LhCartDrawer-{{ section.id }}"
+  data-lh-cart-drawer
+  data-section-id="{{ section.id }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-auto-variant-id="{{ auto_variant.id }}"
+  data-auto-product-handle="{{ auto_product.handle | escape }}"
+  data-auto-badge-text="{{ section.settings.auto_badge_text | escape }}"
+  hidden
+>
+  <div class="lh-cd__overlay" data-lh-cd-close></div>
+
+  <div
+    class="lh-cd__panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="LhCdTitle-{{ section.id }}"
+    tabindex="-1"
+  >
+    <div class="lh-cd__header">
+      <h2 class="lh-cd__title" id="LhCdTitle-{{ section.id }}">
+        {{ section.settings.heading | escape }} (<span data-lh-cd-count>{{ cart.item_count }}</span>)
+      </h2>
+      <button type="button" class="lh-cd__close" data-lh-cd-close aria-label="Close cart">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0.899902 0.9L12.8999 12.9M12.8999 0.9L0.899902 12.9" stroke-width="1.8" stroke-linecap="round" stroke="currentColor"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lh-cd__body" data-lh-cd-body>
+      <div class="lh-cd__items" data-lh-cd-items></div>
+      <div class="lh-cd__empty" data-lh-cd-empty hidden>
+        <p class="lh-cd__empty-text">{{ section.settings.empty_text | escape }}</p>
+      </div>
+    </div>
+
+    <div class="lh-cd__footer" data-lh-cd-footer>
+      <div class="lh-cd__subtotal-row">
+        <span class="lh-cd__subtotal-label">{{ section.settings.subtotal_label | escape }}</span>
+        <span class="lh-cd__subtotal-price" data-lh-cd-subtotal>{{ cart.total_price | money }}</span>
+      </div>
+      {%- if section.settings.tax_note != blank -%}
+        <p class="lh-cd__note">{{ section.settings.tax_note | escape }}</p>
+      {%- endif -%}
+      <a href="{{ routes.checkout_url | default: '/checkout' }}" class="lh-cd__checkout" data-lh-cd-checkout>
+        <span>{{ section.settings.checkout_label | escape }}</span>
+        <svg width="19" height="12" viewBox="0 0 19 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path d="M0 5.79999H18M13 10.8L18 5.79999L13 0.799988" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "New Cart Drawer",
+  "tag": "div",
+  "class": "section-new-cart-drawer",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "color", "id": "drawer_bg", "label": "Drawer background", "default": "#FFFFFF" },
+    { "type": "color", "id": "border_color", "label": "Border color", "default": "#D8D2C7" },
+    { "type": "color", "id": "overlay_color", "label": "Overlay background", "default": "#292A26" },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 55 },
+    { "type": "header", "content": "Text & typography" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your cart" },
+    { "type": "text", "id": "empty_text", "label": "Empty cart text", "default": "Your cart is currently empty." },
+    { "type": "text", "id": "subtotal_label", "label": "Subtotal label", "default": "Subtotal" },
+    { "type": "text", "id": "tax_note", "label": "Tax & shipping note", "default": "Taxes included. Shipping calculated at checkout." },
+    { "type": "text", "id": "checkout_label", "label": "Checkout button label", "default": "CHECKOUT" },
+    {
+      "type": "select", "id": "button_style", "label": "Checkout button",
+      "options": [
+        { "value": "primary", "label": "Primary" },
+        { "value": "secondary", "label": "Secondary" }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select", "id": "heading_font", "label": "Heading font family",
+      "options": [
+        { "value": "var(--font-primary)", "label": "Primary" },
+        { "value": "var(--font-secondary)", "label": "Secondary" },
+        { "value": "var(--font-tertiary)", "label": "Tertiary" }
+      ],
+      "default": "var(--font-primary)"
+    },
+    {
+      "type": "select", "id": "body_font", "label": "Body font family",
+      "options": [
+        { "value": "var(--font-primary)", "label": "Primary" },
+        { "value": "var(--font-secondary)", "label": "Secondary" },
+        { "value": "var(--font-tertiary)", "label": "Tertiary" }
+      ],
+      "default": "var(--font-secondary)"
+    },
+    { "type": "header", "content": "Auto-added rule (Black + M)" },
+    { "type": "product", "id": "auto_product", "label": "Auto-added product", "info": "Defaults to Soft Winter Jacket (dark-winter-jacket)." },
+    { "type": "text", "id": "auto_badge_text", "label": "Auto-added badge text", "default": "AUTO-ADDED" },
+    { "type": "color", "id": "badge_bg", "label": "Badge background", "default": "#E4DED3" },
+    { "type": "color", "id": "badge_color", "label": "Badge text color", "default": "#292A26" }
+  ]
+}
+{% endschema %}
