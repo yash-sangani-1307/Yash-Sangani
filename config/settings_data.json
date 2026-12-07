@@ -161,9 +161,9 @@
       },
       "scheme-2": {
         "settings": {
-          "background": "#f3f3f3",
+          "background": "#777A67",
           "background_gradient": "",
-          "text": "#121212",
+          "text": "#FFFFFF",
           "button": "#121212",
           "button_hover": "#2c2c2c",
           "button_label": "#f3f3f3",

@@ -124,9 +124,78 @@
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 40
       }
+    },
+    "new_marquee_dkmXwa": {
+      "type": "new-marquee",
+      "blocks": {
+        "item_JtMmph": {
+          "type": "item",
+          "settings": {
+            "text": "Organic cotton",
+            "link": ""
+          }
+        },
+        "item_KxdkUT": {
+          "type": "item",
+          "settings": {
+            "text": "Made to last",
+            "link": ""
+          }
+        },
+        "item_VEE9g9": {
+          "type": "item",
+          "settings": {
+            "text": "Sizes XS to L",
+            "link": ""
+          }
+        },
+        "item_KTDjYq": {
+          "type": "item",
+          "settings": {
+            "text": "Free returns",
+            "link": ""
+          }
+        },
+        "item_FYVG4f": {
+          "type": "item",
+          "settings": {
+            "text": "Ethically made",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_JtMmph",
+        "item_KxdkUT",
+        "item_VEE9g9",
+        "item_KTDjYq",
+        "item_FYVG4f"
+      ],
+      "name": "New Marquee",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "use_custom_colors": false,
+        "background_color": "#777A67",
+        "text_color": "#FAF8F4",
+        "star_color": "#E4DED3",
+        "font_family": "var(--font-secondary)",
+        "direction": "rtl",
+        "pause_on_hover": true,
+        "speed_desktop": 36,
+        "font_size_desktop": 17,
+        "star_size_desktop": 15,
+        "gap_desktop": 28,
+        "padding_y_desktop": 16,
+        "speed_mobile": 28,
+        "font_size_mobile": 14,
+        "star_size_mobile": 13,
+        "gap_mobile": 18,
+        "padding_y_mobile": 12
+      }
     }
   },
   "order": [
-    "new_hero_banner_V6W9Yi"
+    "new_hero_banner_V6W9Yi",
+    "new_marquee_dkmXwa"
   ]
 }
