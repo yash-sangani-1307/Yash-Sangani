@@ -47,6 +47,7 @@
   text-decoration: none;
   line-height: 100%;
   letter-spacing: 0;
+  font-weight: 500;
 }
 
 .lh-announcement__link:hover {

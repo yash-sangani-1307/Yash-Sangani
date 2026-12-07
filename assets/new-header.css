@@ -200,7 +200,9 @@
 
   .lh-header__cart-btn {
     padding: 3px;
-    top: -2px;
-    right: -5px;
+  }
+
+  .lh-header__cart-badge {
+    right: -5px
   }
 }

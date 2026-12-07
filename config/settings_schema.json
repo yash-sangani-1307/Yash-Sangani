@@ -169,6 +169,16 @@
         "unit": "%",
         "label": "t:settings_schema.typography.settings.body_scale.label",
         "default": 100
+      },
+      {
+        "type": "header",
+        "content": "Tertiary font"
+      },
+      {
+        "type": "text",
+        "id": "type_tertiary_font",
+        "label": "Tertiary font family",
+        "default": "Lilita One"
       }
     ]
   },

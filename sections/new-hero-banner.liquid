@@ -29,6 +29,7 @@
     --lh-hero-backdrop: {{ section.settings.arch_backdrop_color }};
     --lh-hero-card-bg: {{ section.settings.card_bg_color }};
     --lh-hero-card-color: {{ section.settings.card_text_color }};
+    --lh-hero-card-font: {{ section.settings.card_font_family }};
     --lh-hero-pt-desktop: {{ section.settings.padding_top_desktop }}px;
     --lh-hero-pb-desktop: {{ section.settings.padding_bottom_desktop }}px;
     --lh-hero-pt-mobile: {{ section.settings.padding_top_mobile }}px;
@@ -49,6 +50,11 @@
                   style="
                     --lh-hero-badge-bg: {{ block.settings.badge_bg }};
                     --lh-hero-badge-color: {{ block.settings.badge_text_color }};
+                    --lh-hero-badge-font: {{ block.settings.font_family }};
+                    --lh-hero-blk-mt-desktop: {{ block.settings.margin_top_desktop }}px;
+                    --lh-hero-blk-mb-desktop: {{ block.settings.margin_bottom_desktop }}px;
+                    --lh-hero-blk-mt-mobile: {{ block.settings.margin_top_mobile }}px;
+                    --lh-hero-blk-mb-mobile: {{ block.settings.margin_bottom_mobile }}px;
                   "
                   {{ block.shopify_attributes }}
                 >
@@ -58,11 +64,23 @@
 
             {%- when 'heading' -%}
               {%- if block.settings.heading != blank -%}
+                {%- liquid
+                  assign title_color = 'inherit'
+                  if block.settings.use_custom_color
+                    assign title_color = block.settings.custom_color
+                  endif
+                -%}
                 <h2
                   class="lh-hero__heading"
                   style="
                     --lh-hero-title-desktop: {{ block.settings.size_desktop }}px;
                     --lh-hero-title-mobile: {{ block.settings.size_mobile }}px;
+                    --lh-hero-title-font: {{ block.settings.font_family }};
+                    --lh-hero-title-color: {{ title_color }};
+                    --lh-hero-blk-mt-desktop: {{ block.settings.margin_top_desktop }}px;
+                    --lh-hero-blk-mb-desktop: {{ block.settings.margin_bottom_desktop }}px;
+                    --lh-hero-blk-mt-mobile: {{ block.settings.margin_top_mobile }}px;
+                    --lh-hero-blk-mb-mobile: {{ block.settings.margin_bottom_mobile }}px;
                   "
                   {{ block.shopify_attributes }}
                 >
@@ -72,11 +90,23 @@
 
             {%- when 'text' -%}
               {%- if block.settings.text != blank -%}
+                {%- liquid
+                  assign text_color = hero_muted
+                  if block.settings.use_custom_color
+                    assign text_color = block.settings.custom_color
+                  endif
+                -%}
                 <div
                   class="lh-hero__text"
                   style="
                     --lh-hero-text-desktop: {{ block.settings.size_desktop }}px;
                     --lh-hero-text-mobile: {{ block.settings.size_mobile }}px;
+                    --lh-hero-text-font: {{ block.settings.font_family }};
+                    --lh-hero-text-color: {{ text_color }};
+                    --lh-hero-blk-mt-desktop: {{ block.settings.margin_top_desktop }}px;
+                    --lh-hero-blk-mb-desktop: {{ block.settings.margin_bottom_desktop }}px;
+                    --lh-hero-blk-mt-mobile: {{ block.settings.margin_top_mobile }}px;
+                    --lh-hero-blk-mb-mobile: {{ block.settings.margin_bottom_mobile }}px;
                   "
                   {{ block.shopify_attributes }}
                 >
@@ -97,7 +127,16 @@
                     assign btn_color = primary_btn_color
                   endif
                 -%}
-                <div class="lh-hero__cta-wrap" {{ block.shopify_attributes }}>
+                <div
+                  class="lh-hero__cta-wrap"
+                  style="
+                    --lh-hero-blk-mt-desktop: {{ block.settings.margin_top_desktop }}px;
+                    --lh-hero-blk-mb-desktop: {{ block.settings.margin_bottom_desktop }}px;
+                    --lh-hero-blk-mt-mobile: {{ block.settings.margin_top_mobile }}px;
+                    --lh-hero-blk-mb-mobile: {{ block.settings.margin_bottom_mobile }}px;
+                  "
+                  {{ block.shopify_attributes }}
+                >
                   <a
                     href="{{ block.settings.link | default: '#featured-product' }}"
                     class="lh-hero__cta"
@@ -105,25 +144,42 @@
                       --lh-hero-btn-bg: {{ btn_bg }};
                       --lh-hero-btn-hover-bg: {{ btn_hover }};
                       --lh-hero-btn-color: {{ btn_color }};
+                      --lh-hero-btn-font: {{ block.settings.font_family }};
                     "
                   >
                     <span>{{ block.settings.label | escape }}</span>
                     <span class="lh-hero__cta-arrow" aria-hidden="true">
-                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <path d="M3 8h10"/>
-                        <path d="M9 4l4 4-4 4"/>
+                      <svg width="19" height="12" viewBox="0 0 19 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0 5.79999H18M13 10.8L18 5.79999L13 0.799988" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
                       </svg>
+
                     </span>
                   </a>
                 </div>
               {%- endif -%}
 
             {%- when 'stats' -%}
+              {%- liquid
+                assign stat_val_color = 'inherit'
+                assign stat_label_color = hero_muted
+                if block.settings.use_custom_color
+                  assign stat_val_color = block.settings.custom_color
+                  assign stat_label_color = block.settings.custom_label_color
+                endif
+              -%}
               <div
                 class="lh-hero__stats"
                 style="
                   --lh-hero-stat-val-desktop: {{ block.settings.value_size_desktop }}px;
                   --lh-hero-stat-val-mobile: {{ block.settings.value_size_mobile }}px;
+                  --lh-hero-stat-val-font: {{ block.settings.value_font_family }};
+                  --lh-hero-stat-label-font: {{ block.settings.label_font_family }};
+                  --lh-hero-stat-val-color: {{ stat_val_color }};
+                  --lh-hero-stat-label-color: {{ stat_label_color }};
+                  --lh-hero-blk-mt-desktop: {{ block.settings.margin_top_desktop }}px;
+                  --lh-hero-blk-mb-desktop: {{ block.settings.margin_bottom_desktop }}px;
+                  --lh-hero-blk-mt-mobile: {{ block.settings.margin_top_mobile }}px;
+                  --lh-hero-blk-mb-mobile: {{ block.settings.margin_bottom_mobile }}px;
                 "
                 {{ block.shopify_attributes }}
               >
@@ -331,6 +387,18 @@
       "visible_if": "{{ section.settings.show_floating_card }}"
     },
     {
+      "type": "select",
+      "id": "card_font_family",
+      "label": "Card title font",
+      "options": [
+        { "value": "var(--font-primary)", "label": "Primary" },
+        { "value": "var(--font-secondary)", "label": "Secondary" },
+        { "value": "var(--font-tertiary)", "label": "Tertiary" }
+      ],
+      "default": "var(--font-primary)",
+      "visible_if": "{{ section.settings.show_floating_card }}"
+    },
+    {
       "type": "header",
       "content": "Colors"
     },
@@ -459,6 +527,65 @@
           "id": "badge_text_color",
           "label": "Badge text color",
           "default": "#FFFFFF"
+        },
+        {
+          "type": "select",
+          "id": "font_family",
+          "label": "Font family",
+          "options": [
+            { "value": "var(--font-primary)", "label": "Primary" },
+            { "value": "var(--font-secondary)", "label": "Secondary" },
+            { "value": "var(--font-tertiary)", "label": "Tertiary" }
+          ],
+          "default": "var(--font-secondary)"
+        },
+        {
+          "type": "header",
+          "content": "Desktop spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_desktop",
+          "label": "Margin top",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_desktop",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "header",
+          "content": "Mobile spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_mobile",
+          "label": "Margin top",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_mobile",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 16
         }
       ]
     },
@@ -472,6 +599,17 @@
           "id": "heading",
           "label": "Heading",
           "default": "The Winter Edit"
+        },
+        {
+          "type": "select",
+          "id": "font_family",
+          "label": "Font family",
+          "options": [
+            { "value": "var(--font-primary)", "label": "Primary" },
+            { "value": "var(--font-secondary)", "label": "Secondary" },
+            { "value": "var(--font-tertiary)", "label": "Tertiary" }
+          ],
+          "default": "var(--font-primary)"
         },
         {
           "type": "range",
@@ -492,6 +630,67 @@
           "step": 2,
           "unit": "px",
           "default": 46
+        },
+        {
+          "type": "checkbox",
+          "id": "use_custom_color",
+          "label": "Use different color",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "custom_color",
+          "label": "Font color",
+          "default": "#292A26",
+          "visible_if": "{{ block.settings.use_custom_color }}"
+        },
+        {
+          "type": "header",
+          "content": "Desktop spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_desktop",
+          "label": "Margin top",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_desktop",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 18
+        },
+        {
+          "type": "header",
+          "content": "Mobile spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_mobile",
+          "label": "Margin top",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_mobile",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 14
         }
       ]
     },
@@ -505,6 +704,17 @@
           "id": "text",
           "label": "Description",
           "default": "<p>Warm layers, honest fabrics and fits that work every day. Discover the pieces our community wears on repeat this season.</p>"
+        },
+        {
+          "type": "select",
+          "id": "font_family",
+          "label": "Font family",
+          "options": [
+            { "value": "var(--font-primary)", "label": "Primary" },
+            { "value": "var(--font-secondary)", "label": "Secondary" },
+            { "value": "var(--font-tertiary)", "label": "Tertiary" }
+          ],
+          "default": "var(--font-secondary)"
         },
         {
           "type": "range",
@@ -525,6 +735,67 @@
           "step": 1,
           "unit": "px",
           "default": 15
+        },
+        {
+          "type": "checkbox",
+          "id": "use_custom_color",
+          "label": "Use different color",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "custom_color",
+          "label": "Font color",
+          "default": "#5B5B55",
+          "visible_if": "{{ block.settings.use_custom_color }}"
+        },
+        {
+          "type": "header",
+          "content": "Desktop spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_desktop",
+          "label": "Margin top",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_desktop",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 28
+        },
+        {
+          "type": "header",
+          "content": "Mobile spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_mobile",
+          "label": "Margin top",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_mobile",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 22
         }
       ]
     },
@@ -559,6 +830,65 @@
             }
           ],
           "default": "primary"
+        },
+        {
+          "type": "select",
+          "id": "font_family",
+          "label": "Font family",
+          "options": [
+            { "value": "var(--font-primary)", "label": "Primary" },
+            { "value": "var(--font-secondary)", "label": "Secondary" },
+            { "value": "var(--font-tertiary)", "label": "Tertiary" }
+          ],
+          "default": "var(--font-secondary)"
+        },
+        {
+          "type": "header",
+          "content": "Desktop spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_desktop",
+          "label": "Margin top",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_desktop",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 36
+        },
+        {
+          "type": "header",
+          "content": "Mobile spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_mobile",
+          "label": "Margin top",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_mobile",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 26
         }
       ]
     },
@@ -617,7 +947,29 @@
         },
         {
           "type": "header",
-          "content": "Sizing"
+          "content": "Sizing & Typography"
+        },
+        {
+          "type": "select",
+          "id": "value_font_family",
+          "label": "Value font family",
+          "options": [
+            { "value": "var(--font-primary)", "label": "Primary" },
+            { "value": "var(--font-secondary)", "label": "Secondary" },
+            { "value": "var(--font-tertiary)", "label": "Tertiary" }
+          ],
+          "default": "var(--font-primary)"
+        },
+        {
+          "type": "select",
+          "id": "label_font_family",
+          "label": "Label font family",
+          "options": [
+            { "value": "var(--font-primary)", "label": "Primary" },
+            { "value": "var(--font-secondary)", "label": "Secondary" },
+            { "value": "var(--font-tertiary)", "label": "Tertiary" }
+          ],
+          "default": "var(--font-secondary)"
         },
         {
           "type": "range",
@@ -638,6 +990,74 @@
           "step": 1,
           "unit": "px",
           "default": 22
+        },
+        {
+          "type": "checkbox",
+          "id": "use_custom_color",
+          "label": "Use different color",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "custom_color",
+          "label": "Value color",
+          "default": "#292A26",
+          "visible_if": "{{ block.settings.use_custom_color }}"
+        },
+        {
+          "type": "color",
+          "id": "custom_label_color",
+          "label": "Label color",
+          "default": "#5B5B55",
+          "visible_if": "{{ block.settings.use_custom_color }}"
+        },
+        {
+          "type": "header",
+          "content": "Desktop spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_desktop",
+          "label": "Margin top",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_desktop",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Mobile spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_mobile",
+          "label": "Margin top",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_mobile",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "unit": "px",
+          "default": 0
         }
       ]
     }
