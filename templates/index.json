@@ -101,8 +101,6 @@
       "name": "New Hero Banner",
       "settings": {
         "hero_image": "shopify://shop_images/Hero_lifestyle_photo.png",
-        "show_arch_backdrop": true,
-        "arch_backdrop_color": "#d59011",
         "show_floating_card": true,
         "show_floating_card_mobile": false,
         "floating_product": "black-leather-bag",
@@ -175,9 +173,9 @@
       "settings": {
         "color_scheme": "scheme-2",
         "use_custom_colors": false,
-        "background_color": "#777A67",
-        "text_color": "#FAF8F4",
-        "star_color": "#E4DED3",
+        "background_color": "#777a67",
+        "text_color": "#faf8f4",
+        "star_color": "#e4ded3",
         "font_family": "var(--font-secondary)",
         "direction": "rtl",
         "pause_on_hover": true,
@@ -192,10 +190,127 @@
         "gap_mobile": 18,
         "padding_y_mobile": 12
       }
+    },
+    "new_product_grid_8PtALW": {
+      "type": "new-product-grid",
+      "blocks": {
+        "look_KtYwPh": {
+          "type": "look",
+          "settings": {
+            "product": "blue-silk-tuxedo",
+            "hotspot_x": 50,
+            "hotspot_y": 41,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 30
+          }
+        },
+        "look_xmjm8c": {
+          "type": "look",
+          "settings": {
+            "product": "floral-white-top",
+            "hotspot_x": 50,
+            "hotspot_y": 30,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 30
+          }
+        },
+        "look_9hwFJr": {
+          "type": "look",
+          "settings": {
+            "product": "led-high-tops",
+            "hotspot_x": 35,
+            "hotspot_y": 60,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 63
+          }
+        },
+        "look_7ddKnr": {
+          "type": "look",
+          "settings": {
+            "product": "olive-green-jacket",
+            "hotspot_x": 40,
+            "hotspot_y": 41,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 30
+          }
+        },
+        "look_bwzVkQ": {
+          "type": "look",
+          "settings": {
+            "product": "zipped-jacket",
+            "hotspot_x": 50,
+            "hotspot_y": 43,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 55
+          }
+        },
+        "look_cJhekD": {
+          "type": "look",
+          "settings": {
+            "product": "silk-summer-top",
+            "hotspot_x": 50,
+            "hotspot_y": 30,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 30
+          }
+        }
+      },
+      "block_order": [
+        "look_KtYwPh",
+        "look_xmjm8c",
+        "look_9hwFJr",
+        "look_7ddKnr",
+        "look_bwzVkQ",
+        "look_cJhekD"
+      ],
+      "name": "New Product Grid",
+      "settings": {
+        "color_scheme": "",
+        "label": "SHOP THE LOOK",
+        "heading": "Loomhaus in the wild",
+        "text": "Tap the + on any look to shop it.",
+        "show_text_mobile": false,
+        "label_font": "var(--font-tertiary)",
+        "heading_font": "var(--font-primary)",
+        "text_font": "var(--font-secondary)",
+        "pill_font": "var(--font-secondary)",
+        "pill_bg": "#ffffff",
+        "pill_color": "#292a26",
+        "hotspot_bg": "#ffffff",
+        "hotspot_color": "#292a26",
+        "popup_bg": "#ffffff",
+        "overlay_color": "#292a26",
+        "overlay_opacity": 55,
+        "popup_title_font": "var(--font-primary)",
+        "popup_body_font": "var(--font-secondary)",
+        "add_label": "Add to cart",
+        "button_style": "primary",
+        "columns_desktop": 3,
+        "gap_desktop": 20,
+        "tile_radius": 16,
+        "header_gap": 40,
+        "label_size": 14,
+        "heading_size": 48,
+        "text_size": 16,
+        "pill_size": 13,
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "columns_mobile": "2",
+        "gap_mobile": 12,
+        "tile_radius_mobile": 14,
+        "header_gap_mobile": 20,
+        "label_size_mobile": 12,
+        "heading_size_mobile": 32,
+        "text_size_mobile": 16,
+        "pill_size_mobile": 11,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
     }
   },
   "order": [
     "new_hero_banner_V6W9Yi",
-    "new_marquee_dkmXwa"
+    "new_marquee_dkmXwa",
+    "new_product_grid_8PtALW"
   ]
 }

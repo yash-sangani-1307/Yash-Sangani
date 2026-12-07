@@ -222,9 +222,6 @@
 
       <div class="lh-hero__media-col">
         <div class="lh-hero__media-wrap">
-          {%- if section.settings.show_arch_backdrop -%}
-            <div class="lh-hero__arch-backdrop" aria-hidden="true"></div>
-          {%- endif -%}
 
           <div class="lh-hero__arch">
             {%- if section.settings.hero_image != blank -%}
@@ -312,19 +309,6 @@
       "type": "image_picker",
       "id": "hero_image",
       "label": "Hero image"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_arch_backdrop",
-      "label": "Show decorative arch backdrop",
-      "default": true
-    },
-    {
-      "type": "color",
-      "id": "arch_backdrop_color",
-      "label": "Arch backdrop color",
-      "default": "#E4DED3",
-      "visible_if": "{{ section.settings.show_arch_backdrop }}"
     },
     {
       "type": "header",

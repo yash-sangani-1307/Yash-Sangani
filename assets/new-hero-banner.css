@@ -176,18 +176,6 @@
   max-width: var(--lh-hero-media-max);
 }
 
-.lh-hero__arch-backdrop {
-  position: absolute;
-  top: 26px;
-  right: -26px;
-  bottom: 18px;
-  left: 34px;
-  background-color: var(--lh-hero-backdrop);
-  border-radius: 999px 999px 18px 18px;
-  z-index: 0;
-  pointer-events: none;
-}
-
 .lh-hero__img {
   display: block;
   width: 100%;
@@ -375,13 +363,6 @@
 
   .lh-hero__media-wrap {
     max-width: 100%;
-  }
-
-  .lh-hero__arch-backdrop {
-    top: 20px;
-    right: 0;
-    bottom: 14px;
-    left: 24px;
   }
 
   .lh-hero__floating-card {
