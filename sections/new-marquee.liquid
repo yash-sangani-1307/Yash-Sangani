@@ -1,0 +1,295 @@
+{{ 'new-marquee.css' | asset_url | stylesheet_tag }}
+
+{%- if section.blocks.size > 0 -%}
+  {%- liquid
+    assign mq_bg = section.settings.color_scheme.settings.background
+    assign mq_color = section.settings.color_scheme.settings.text
+    assign mq_star_color = mq_color
+    if section.settings.use_custom_colors
+      assign mq_bg = section.settings.background_color
+      assign mq_color = section.settings.text_color
+      assign mq_star_color = section.settings.star_color
+    endif
+
+    assign mq_dir = section.settings.direction | default: 'rtl'
+  -%}
+  <section
+    id="lh-marquee-{{ section.id }}"
+    class="lh-marquee lh-marquee--{{ mq_dir }}{% if section.settings.pause_on_hover %} lh-marquee--pause-hover{% endif %}"
+    aria-label="Brand highlights"
+    style="
+      --lh-mq-bg: {{ mq_bg }};
+      --lh-mq-color: {{ mq_color }};
+      --lh-mq-star-color: {{ mq_star_color }};
+      --lh-mq-font: {{ section.settings.font_family }};
+      --lh-mq-speed-desktop: {{ section.settings.speed_desktop }}s;
+      --lh-mq-speed-mobile: {{ section.settings.speed_mobile }}s;
+      --lh-mq-size-desktop: {{ section.settings.font_size_desktop }}px;
+      --lh-mq-size-mobile: {{ section.settings.font_size_mobile }}px;
+      --lh-mq-gap-desktop: {{ section.settings.gap_desktop }}px;
+      --lh-mq-gap-mobile: {{ section.settings.gap_mobile }}px;
+      --lh-mq-py-desktop: {{ section.settings.padding_y_desktop }}px;
+      --lh-mq-py-mobile: {{ section.settings.padding_y_mobile }}px;
+      --lh-mq-star-size-desktop: {{ section.settings.star_size_desktop }}px;
+      --lh-mq-star-size-mobile: {{ section.settings.star_size_mobile }}px;
+    "
+  >
+    <div class="lh-marquee__viewport">
+      <div class="lh-marquee__track">
+        {%- for half in (1..2) -%}
+          <div class="lh-marquee__group"{% if half == 2 %} aria-hidden="true"{% endif %}>
+            {%- for repeat in (1..3) -%}
+              {%- for block in section.blocks -%}
+                {%- if block.settings.text != blank -%}
+                  <div
+                    class="lh-marquee__item"
+                    {% if half == 1 and repeat == 1 %}{{ block.shopify_attributes }}{% endif %}
+                  >
+                    <span class="lh-marquee__star" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                        <path d="M6.18806 13.056C6.06339 12.3193 5.73472 11.526 5.20206 10.676C4.66939 9.81465 3.91006 9.01565 2.92406 8.27898C1.94939 7.54231 0.974723 7.07198 5.6684e-05 6.86798V6.15398C0.96339 5.92731 1.88706 5.50798 2.77106 4.89598C3.66639 4.27265 4.41439 3.52465 5.01506 2.65198C5.62706 1.75665 6.01806 0.872646 6.18806 -2.00272e-05H6.90206C7.00406 0.566646 7.20806 1.15031 7.51406 1.75098C7.82006 2.34031 8.21106 2.90698 8.68706 3.45098C9.17439 3.98365 9.71839 4.46531 10.3191 4.89598C11.2144 5.53065 12.1267 5.94998 13.0561 6.15398V6.86798C12.4327 6.99265 11.7867 7.24765 11.1181 7.63298C10.4607 8.01831 9.84872 8.47731 9.28206 9.00998C8.71539 9.53131 8.25072 10.081 7.88806 10.659C7.35539 11.509 7.02672 12.308 6.90206 13.056H6.18806Z" fill="currentColor"/>
+                      </svg>
+                    </span>
+                    {%- if block.settings.link != blank -%}
+                      <a
+                        href="{{ block.settings.link }}"
+                        class="lh-marquee__link"
+                        {% if half == 2 %}tabindex="-1"{% endif %}
+                      >
+                        {{ block.settings.text | escape }}
+                      </a>
+                    {%- else -%}
+                      <span class="lh-marquee__text">
+                        {{ block.settings.text | escape }}
+                      </span>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "New Marquee",
+  "max_blocks": 12,
+  "class": "lh-marquee-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_colors",
+      "label": "Override with custom colors",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#777A67",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FAF8F4",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star icon color",
+      "default": "#E4DED3",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "header",
+      "content": "Typography & Animation"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font family",
+      "options": [
+        { "value": "var(--font-primary)", "label": "Primary" },
+        { "value": "var(--font-secondary)", "label": "Secondary" },
+        { "value": "var(--font-tertiary)", "label": "Tertiary" }
+      ],
+      "default": "var(--font-secondary)"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Scroll direction",
+      "options": [
+        { "value": "rtl", "label": "Right to Left" },
+        { "value": "ltr", "label": "Left to Right" }
+      ],
+      "default": "rtl"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "range",
+      "id": "speed_desktop",
+      "label": "Scroll duration",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "unit": "s",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "label": "Font size",
+      "min": 11,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "star_size_desktop",
+      "label": "Star icon size",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "gap_desktop",
+      "label": "Item gap",
+      "min": 12,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_y_desktop",
+      "label": "Vertical padding",
+      "min": 6,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "id": "speed_mobile",
+      "label": "Scroll duration",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "unit": "s",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Font size",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "star_size_mobile",
+      "label": "Star icon size",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Item gap",
+      "min": 10,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_y_mobile",
+      "label": "Vertical padding",
+      "min": 6,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Marquee item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Organic cotton"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Marquee",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Organic cotton" } },
+        { "type": "item", "settings": { "text": "Made to last" } },
+        { "type": "item", "settings": { "text": "Sizes XS to L" } },
+        { "type": "item", "settings": { "text": "Free returns" } },
+        { "type": "item", "settings": { "text": "Ethically made" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

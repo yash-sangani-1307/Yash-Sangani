@@ -1,1 +1,95 @@
-{"name":"t:sections.header.name","type":"header","sections":{"announcement-bar":{"type":"announcement-bar","blocks":{"announcement-bar-0":{"type":"announcement","settings":{"text":"Welcome to our store","link":""}}},"block_order":["announcement-bar-0"],"settings":{"auto_rotate":false,"change_slides_speed":5,"color_scheme":"scheme-1","show_line_separator":true,"show_social":false,"enable_country_selector":false,"enable_language_selector":false}},"header":{"type":"header","settings":{"logo_position":"middle-left","mobile_logo_position":"center","menu":"main-menu","menu_type_desktop":"dropdown","sticky_header_type":"on-scroll-up","show_line_separator":true,"color_scheme":"scheme-1","menu_color_scheme":"scheme-1","enable_country_selector":true,"enable_language_selector":true,"margin_bottom":0,"padding_top":20,"padding_bottom":20}}},"order":["announcement-bar","header"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "new-announcement-bar",
+      "blocks": {
+        "announcement-1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping on orders over ₹999",
+            "link": ""
+          }
+        },
+        "announcement-2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Use code LOOM10 for 10% off your first order",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement-1",
+        "announcement-2"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "use_custom_colors": false,
+        "background_color": "#1f1e1b",
+        "text_color": "#faf8f5",
+        "separator_color": "#e4ded3",
+        "animation_type": "static",
+        "infinite_speed": 24,
+        "infinite_pause_on_hover": true,
+        "slider_interval": 5,
+        "slider_fade_duration": 1000,
+        "font_size_desktop": 13,
+        "gap_desktop": 40,
+        "padding_vertical": 10,
+        "mobile_animation_type": "slider",
+        "mobile_infinite_speed": 24,
+        "mobile_slider_interval": 5,
+        "mobile_slider_fade_duration": 1200,
+        "font_size_mobile": 12,
+        "gap_mobile": 10,
+        "padding_vertical_mobile": 10
+      }
+    },
+    "header": {
+      "type": "new-header",
+      "settings": {
+        "logo_type": "text",
+        "logo_text": "Loomhaus",
+        "header_text": "Clothes made to be worn for years, not seasons.",
+        "button_label": "SHOP THE DROP",
+        "button_link": "",
+        "button_style": "secondary",
+        "enable_sticky": false,
+        "color_scheme": "scheme-1",
+        "use_custom_colors": false,
+        "background_color": "#faf8f4",
+        "text_color": "#1f1e1b",
+        "tagline_color": "#4a4843",
+        "show_border_top": false,
+        "show_border_bottom": true,
+        "border_color": "#d8d2c7",
+        "badge_bg": "#777a67",
+        "badge_text_color": "#ffffff",
+        "logo_width_desktop": 120,
+        "logo_size_desktop": 30,
+        "tagline_size": 15,
+        "button_font_size": 14,
+        "right_gap_desktop": 24,
+        "padding_y_desktop": 20,
+        "logo_width_mobile": 100,
+        "logo_size_mobile": 24,
+        "padding_y_mobile": 14
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

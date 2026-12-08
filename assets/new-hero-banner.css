@@ -1,0 +1,408 @@
+/* Dynamic custom hero banner styles (inherits theme fonts, page width, and color scheme tokens) */
+
+.lh-hero {
+  background-color: var(--lh-hero-bg);
+  color: var(--lh-hero-color);
+  width: 100%;
+  overflow-x: clip;
+}
+
+.lh-hero__container {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--lh-hero-pt-desktop) var(--page-padding-x) var(--lh-hero-pb-desktop);
+}
+
+.lh-hero__grid {
+  display: flex;
+  align-items: center;
+  gap: var(--lh-hero-gap-desktop);
+}
+
+/* Left Column */
+.lh-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: calc(100% - 640px);
+  padding-right: 40px;
+}
+
+.lh-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--lh-hero-badge-bg);
+  color: var(--lh-hero-badge-color);
+  font-family: var(--lh-hero-badge-font);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.143;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: var(--lh-hero-blk-mt-desktop);
+  margin-bottom: var(--lh-hero-blk-mb-desktop);
+}
+
+.lh-hero__heading {
+  margin-top: var(--lh-hero-blk-mt-desktop);
+  margin-bottom: var(--lh-hero-blk-mb-desktop);
+  font-family: var(--lh-hero-title-font);
+  font-style: var(--font-heading-style);
+  font-size: var(--lh-hero-title-desktop);
+  line-height: 95%;
+  letter-spacing: -0.02em;
+  color: var(--lh-hero-title-color);
+}
+
+.lh-hero__text {
+  margin-top: var(--lh-hero-blk-mt-desktop);
+  margin-bottom: var(--lh-hero-blk-mb-desktop);
+  font-family: var(--lh-hero-text-font);
+  font-size: var(--lh-hero-text-desktop);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--lh-hero-text-color);
+}
+
+.lh-hero__text p {
+  margin: 0;
+}
+
+.lh-hero__cta-wrap {
+  margin-top: var(--lh-hero-blk-mt-desktop);
+  margin-bottom: var(--lh-hero-blk-mb-desktop);
+}
+
+.lh-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  background-color: var(--lh-hero-btn-bg);
+  color: var(--lh-hero-btn-color);
+  font-family: var(--lh-hero-btn-font);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.lh-hero__cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.22s ease;
+}
+
+.lh-hero__cta:hover {
+  transform: translateY(-2px);
+  background-color: var(--lh-hero-btn-hover-bg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.lh-hero__cta:hover .lh-hero__cta-arrow {
+  transform: translateX(4px);
+}
+
+.lh-hero__cta:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Stats Row */
+.lh-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: var(--lh-hero-blk-mt-desktop);
+  margin-bottom: var(--lh-hero-blk-mb-desktop);
+}
+
+.lh-hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lh-hero__stat-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--lh-hero-stat-val-font);
+  font-style: var(--font-heading-style);
+  font-weight: 700;
+  font-size: var(--lh-hero-stat-val-desktop);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--lh-hero-stat-val-color);
+}
+
+.lh-hero__stat-label {
+  font-family: var(--lh-hero-stat-label-font);
+  font-size: 13px;
+  line-height: 1;
+  color: #706F68;
+}
+
+/* Right Column: Arch Image + Backdrop + Floating Card */
+.lh-hero__media-col {
+  width: 560px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.lh-hero__media-col::before {
+  position: absolute;
+  content: "";
+  width: 500px;
+  height: 500px;
+  background: #E4DED3;
+  border-radius: 100%;
+  right: 0;
+  bottom: 10px;
+}
+
+.lh-hero__media-wrap {
+  position: relative;
+  width: 100%;
+  max-width: var(--lh-hero-media-max);
+}
+
+.lh-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 220px 220px 24px 24px;
+}
+
+.lh-hero__placeholder {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background-color: #dfd9ce;
+}
+
+/* Floating Product Card */
+.lh-hero__floating-card {
+  position: absolute;
+  left: -46px;
+  bottom: 70px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  max-width: 265px;
+  background-color: var(--lh-hero-card-bg);
+  color: var(--lh-hero-card-color);
+  border-radius: 16px;
+  box-shadow: 0px 8px 24px 0px #0000001F;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lh-hero__floating-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(20, 20, 18, 0.16);
+}
+
+.lh-hero__floating-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #f3f0ea;
+}
+
+.lh-hero__floating-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lh-hero__floating-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.lh-hero__floating-title {
+  font-family: var(--lh-hero-card-font);
+  font-style: var(--font-heading-style);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0;
+}
+
+.lh-hero__floating-sub {
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #706F68;
+}
+
+@media (max-width:1199px) {
+  .lh-hero__grid {
+    gap: 0px
+  }
+
+  .lh-hero__content {
+    padding-right: 0;
+    width: calc(100% - 500px);
+  }
+
+  .lh-hero__media-col {
+    width: 500px;
+  }
+
+  .lh-hero__media-col:before {
+    width: 470px;
+    height: 470px;
+  }
+}
+
+
+@media (max-width: 991px) {
+
+  .lh-hero__media-col {
+    width: 320px;
+  }
+
+  .lh-hero__content {
+    width: calc(100% - 320px);
+  }
+
+  .lh-hero__container {
+    padding: var(--lh-hero-pt-mobile) var(--page-padding-x-mobile) var(--lh-hero-pb-mobile);
+  }
+
+  .lh-hero__img {
+    border-radius: 150px 150px 20px 20px;
+    padding: 0 7.6%;
+    min-height: 390px;
+  }
+
+  .lh-hero__content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .lh-hero__media-col {
+    width: 100%;
+  }
+
+  .lh-hero__badge {
+    margin-top: var(--lh-hero-blk-mt-mobile);
+    margin-bottom: var(--lh-hero-blk-mb-mobile);
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+
+  .lh-hero__media-col:before {
+    width: 320px;
+    height: 320px;
+    right: 5px;
+  }
+
+  .lh-hero__heading {
+    font-size: var(--lh-hero-title-mobile);
+    margin-top: var(--lh-hero-blk-mt-mobile);
+    margin-bottom: var(--lh-hero-blk-mb-mobile);
+  }
+
+  .lh-hero__text {
+    font-size: var(--lh-hero-text-mobile);
+    margin-top: var(--lh-hero-blk-mt-mobile);
+    margin-bottom: var(--lh-hero-blk-mb-mobile);
+    max-width: 100%;
+  }
+
+  .lh-hero__cta-wrap {
+    width: 100%;
+    margin-top: var(--lh-hero-blk-mt-mobile);
+    margin-bottom: var(--lh-hero-blk-mb-mobile);
+  }
+
+  .lh-hero__cta {
+    width: 100%;
+    padding: 15px 24px;
+  }
+
+  .lh-hero__stats {
+    width: 100%;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: var(--lh-hero-blk-mt-mobile);
+    margin-bottom: var(--lh-hero-blk-mb-mobile);
+  }
+
+  .lh-hero__stat-value {
+    font-size: var(--lh-hero-stat-val-mobile);
+  }
+
+  .lh-hero__media-col {
+    justify-content: center;
+  }
+
+  .lh-hero__media-wrap {
+    max-width: 100%;
+  }
+
+  .lh-hero__floating-card {
+    left: 12px;
+    bottom: 20px;
+  }
+
+
+}
+
+@media (max-width: 767px) {
+  .lh-hero__grid {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .lh-hero__floating-card--hide-mobile {
+    display: none;
+  }
+}
+
+@media(max-width:575px) {
+  .lh-hero__img {
+    padding: 0 27px;
+  }
+}
+
+@media(max-width:375px) {
+  .lh-hero__img {
+    padding: 0;
+  }
+
+  .lh-hero__media-col:before {
+    width: 300px;
+    height: 300px;
+    left: 0px;
+    top: 50px;
+  }
+
+  .lh-hero__stat-label {
+    letter-spacing: -1px;
+  }
+}

@@ -1,0 +1,226 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme.settings
+  assign ftr_bg = scheme.background
+  assign ftr_color = scheme.text
+
+  if section.settings.use_custom_colors
+    assign ftr_bg = section.settings.custom_bg
+    assign ftr_color = section.settings.custom_color
+  endif
+-%}
+
+{{ 'new-footer.css' | asset_url | stylesheet_tag }}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --lh-ftr-bg: {{ ftr_bg }};
+    --lh-ftr-color: {{ ftr_color }};
+    --lh-ftr-pt: {{ section.settings.padding_top }}px;
+    --lh-ftr-pb: {{ section.settings.padding_bottom }}px;
+    --lh-ftr-pt-mobile: {{ section.settings.padding_top_mobile }}px;
+    --lh-ftr-pb-mobile: {{ section.settings.padding_bottom_mobile }}px;
+
+    --lh-ftr-brand-font: {{ section.settings.brand_font }};
+    --lh-ftr-brand-size: {{ section.settings.brand_size }}px;
+    --lh-ftr-brand-size-mobile: {{ section.settings.brand_size_mobile }}px;
+
+    --lh-ftr-tagline-font: {{ section.settings.tagline_font }};
+    --lh-ftr-tagline-size: {{ section.settings.tagline_size }}px;
+    --lh-ftr-tagline-size-mobile: {{ section.settings.tagline_size_mobile }}px;
+
+    --lh-ftr-heading-font: {{ section.settings.heading_font }};
+    --lh-ftr-heading-size: {{ section.settings.heading_size }}px;
+    --lh-ftr-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+
+    --lh-ftr-link-font: {{ section.settings.link_font }};
+    --lh-ftr-link-size: {{ section.settings.link_size }}px;
+    --lh-ftr-link-size-mobile: {{ section.settings.link_size_mobile }}px;
+  }
+</style>
+
+<footer class="lh-footer">
+  <div class="lh-footer__container page-width">
+    <div class="lh-footer__grid">
+      <div class="lh-footer__brand-col">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'brand' -%}
+            <div class="lh-footer__brand" {{ block.shopify_attributes }}>
+              <a class="lh-footer__logo-link" href="{{ routes.root_url }}">
+                {%- if block.settings.logo_type == 'image' and block.settings.logo_image != blank -%}
+                  {{
+                    block.settings.logo_image
+                    | image_url: width: 480
+                    | image_tag:
+                      class: 'lh-footer__logo-img',
+                      style: 'max-width: ' | append: block.settings.logo_width | append: 'px;',
+                      loading: 'lazy',
+                      alt: shop.name
+                  }}
+                {%- else -%}
+                  <span class="lh-footer__logo-text">
+                    {{- block.settings.logo_text | default: shop.name | escape -}}
+                  </span>
+                {%- endif -%}
+              </a>
+
+              {%- if block.settings.tagline != blank -%}
+                <p class="lh-footer__tagline">{{ block.settings.tagline | escape }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="lh-footer__menus">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link_list' -%}
+            <div class="lh-footer__menu-col" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2 class="lh-footer__menu-heading">{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+
+              {%- if block.settings.menu != blank -%}
+                <ul class="lh-footer__menu-list">
+                  {%- for link in block.settings.menu.links -%}
+                    <li class="lh-footer__menu-item">
+                      <a
+                        class="lh-footer__menu-link"
+                        href="{{ link.url }}"
+                        {% if link.current %}aria-current="page"{% endif %}
+                      >
+                        {{ link.title | escape }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "New Footer",
+  "tag": "div",
+  "class": "section-new-footer",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "max_blocks": 6,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" },
+    { "type": "checkbox", "id": "use_custom_colors", "label": "Use different color", "default": false },
+    {
+      "type": "color", "id": "custom_bg", "label": "Background color", "default": "#292A26",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    {
+      "type": "color", "id": "custom_color", "label": "Text color", "default": "#F6F3ED",
+      "visible_if": "{{ section.settings.use_custom_colors }}"
+    },
+    { "type": "header", "content": "Typography" },
+    {
+      "type": "select", "id": "brand_font", "label": "Brand font family",
+      "options": [
+        { "value": "var(--font-primary)", "label": "Primary" },
+        { "value": "var(--font-secondary)", "label": "Secondary" },
+        { "value": "var(--font-tertiary)", "label": "Tertiary" }
+      ],
+      "default": "var(--font-primary)"
+    },
+    {
+      "type": "select", "id": "tagline_font", "label": "Tagline font family",
+      "options": [
+        { "value": "var(--font-primary)", "label": "Primary" },
+        { "value": "var(--font-secondary)", "label": "Secondary" },
+        { "value": "var(--font-tertiary)", "label": "Tertiary" }
+      ],
+      "default": "var(--font-secondary)"
+    },
+    {
+      "type": "select", "id": "heading_font", "label": "Menu heading font family",
+      "options": [
+        { "value": "var(--font-primary)", "label": "Primary" },
+        { "value": "var(--font-secondary)", "label": "Secondary" },
+        { "value": "var(--font-tertiary)", "label": "Tertiary" }
+      ],
+      "default": "var(--font-primary)"
+    },
+    {
+      "type": "select", "id": "link_font", "label": "Menu links font family",
+      "options": [
+        { "value": "var(--font-primary)", "label": "Primary" },
+        { "value": "var(--font-secondary)", "label": "Secondary" },
+        { "value": "var(--font-tertiary)", "label": "Tertiary" }
+      ],
+      "default": "var(--font-secondary)"
+    },
+    { "type": "header", "content": "Desktop" },
+    { "type": "range", "id": "brand_size", "label": "Brand size", "min": 18, "max": 48, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "tagline_size", "label": "Tagline size", "min": 11, "max": 22, "step": 1, "unit": "px", "default": 13 },
+    { "type": "range", "id": "heading_size", "label": "Menu heading size", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "link_size", "label": "Menu link size", "min": 11, "max": 20, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 64 },
+    { "type": "header", "content": "Mobile" },
+    { "type": "range", "id": "brand_size_mobile", "label": "Brand size", "min": 18, "max": 42, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "tagline_size_mobile", "label": "Tagline size", "min": 11, "max": 20, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Menu heading size", "min": 10, "max": 18, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "link_size_mobile", "label": "Menu link size", "min": 11, "max": 20, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select", "id": "logo_type", "label": "Logo type",
+          "options": [
+            { "value": "text", "label": "Text" },
+            { "value": "image", "label": "Image" }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "text", "id": "logo_text", "label": "Logo text", "default": "Loomhaus",
+          "visible_if": "{{ block.settings.logo_type == 'text' }}"
+        },
+        {
+          "type": "image_picker", "id": "logo_image", "label": "Logo image",
+          "visible_if": "{{ block.settings.logo_type == 'image' }}"
+        },
+        {
+          "type": "range", "id": "logo_width", "label": "Logo image width", "min": 60, "max": 260, "step": 4, "unit": "px", "default": 140,
+          "visible_if": "{{ block.settings.logo_type == 'image' }}"
+        },
+        { "type": "text", "id": "tagline", "label": "Tagline", "default": "Clothes made to be worn for years, not seasons." }
+      ]
+    },
+    {
+      "type": "link_list",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "SHOP" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Footer",
+      "blocks": [
+        { "type": "brand" },
+        { "type": "link_list", "settings": { "heading": "SHOP" } },
+        { "type": "link_list", "settings": { "heading": "HELP" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

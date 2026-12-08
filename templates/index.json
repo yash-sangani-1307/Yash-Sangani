@@ -1,75 +1,397 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "new_hero_banner_V6W9Yi": {
+      "type": "new-hero-banner",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "badge_VeUMUK": {
+          "type": "badge",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "text": "NEW SEASON  ·  AUTUMN / WINTER",
+            "badge_bg": "#777a67",
+            "badge_text_color": "#ffffff",
+            "font_family": "var(--font-tertiary)",
+            "margin_top_desktop": 0,
+            "margin_bottom_desktop": 24,
+            "margin_top_mobile": 0,
+            "margin_bottom_mobile": 18
           }
         },
-        "button": {
-          "type": "buttons",
+        "heading_aykkU8": {
+          "type": "heading",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "heading": "The Winter Edit",
+            "font_family": "var(--font-primary)",
+            "size_desktop": 88,
+            "size_mobile": 52,
+            "use_custom_color": false,
+            "custom_color": "#292a26",
+            "margin_top_desktop": 0,
+            "margin_bottom_desktop": 24,
+            "margin_top_mobile": 0,
+            "margin_bottom_mobile": 18
+          }
+        },
+        "text_N83hW8": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Warm layers, honest fabrics and fits that work every day. Discover the pieces our community wears on repeat this season.</p>",
+            "font_family": "var(--font-secondary)",
+            "size_desktop": 18,
+            "size_mobile": 16,
+            "use_custom_color": true,
+            "custom_color": "#706f68",
+            "margin_top_desktop": 0,
+            "margin_bottom_desktop": 24,
+            "margin_top_mobile": 0,
+            "margin_bottom_mobile": 18
+          }
+        },
+        "button_LQJaUG": {
+          "type": "button",
+          "settings": {
+            "label": "SHOP NOW",
+            "link": "shopify://collections",
+            "button_style": "primary",
+            "font_family": "var(--font-secondary)",
+            "margin_top_desktop": 0,
+            "margin_bottom_desktop": 24,
+            "margin_top_mobile": 0,
+            "margin_bottom_mobile": 18
+          }
+        },
+        "stats_EDPcgK": {
+          "type": "stats",
+          "settings": {
+            "stat_1_value": "4.8★",
+            "stat_1_label": "2,000+ reviews",
+            "stat_2_value": "100%",
+            "stat_2_label": "organic cotton",
+            "stat_3_value": "30 days",
+            "stat_3_label": "free returns",
+            "value_font_family": "var(--font-primary)",
+            "label_font_family": "var(--font-secondary)",
+            "value_size_desktop": 26,
+            "value_size_mobile": 26,
+            "use_custom_color": false,
+            "custom_color": "#292a26",
+            "custom_label_color": "#5b5b55",
+            "margin_top_desktop": 16,
+            "margin_bottom_desktop": 0,
+            "margin_top_mobile": 0,
+            "margin_bottom_mobile": 0
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "badge_VeUMUK",
+        "heading_aykkU8",
+        "text_N83hW8",
+        "button_LQJaUG",
+        "stats_EDPcgK"
       ],
+      "name": "New Hero Banner",
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "hero_image": "shopify://shop_images/Hero_lifestyle_photo.png",
+        "show_floating_card": true,
+        "show_floating_card_mobile": false,
+        "floating_product": "black-leather-bag",
+        "floating_title": "",
+        "floating_subtitle": "Bestseller this week",
+        "floating_link": "",
+        "card_bg_color": "#ffffff",
+        "card_text_color": "#292a26",
+        "card_font_family": "var(--font-primary)",
+        "color_scheme": "scheme-1",
+        "use_custom_colors": false,
+        "background_color": "#f6f3ed",
+        "text_color": "#292a26",
+        "muted_text_color": "#5b5b55",
+        "image_max_width": 440,
+        "column_gap_desktop": 80,
+        "padding_top_desktop": 72,
+        "padding_bottom_desktop": 80,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 40
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "new_marquee_dkmXwa": {
+      "type": "new-marquee",
+      "blocks": {
+        "item_JtMmph": {
+          "type": "item",
+          "settings": {
+            "text": "Organic cotton",
+            "link": ""
+          }
+        },
+        "item_KxdkUT": {
+          "type": "item",
+          "settings": {
+            "text": "Made to last",
+            "link": ""
+          }
+        },
+        "item_VEE9g9": {
+          "type": "item",
+          "settings": {
+            "text": "Sizes XS to L",
+            "link": ""
+          }
+        },
+        "item_KTDjYq": {
+          "type": "item",
+          "settings": {
+            "text": "Free returns",
+            "link": ""
+          }
+        },
+        "item_FYVG4f": {
+          "type": "item",
+          "settings": {
+            "text": "Ethically made",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_JtMmph",
+        "item_KxdkUT",
+        "item_VEE9g9",
+        "item_KTDjYq",
+        "item_FYVG4f"
+      ],
+      "name": "New Marquee",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
+        "color_scheme": "scheme-2",
+        "use_custom_colors": false,
+        "background_color": "#777a67",
+        "text_color": "#faf8f4",
+        "star_color": "#e4ded3",
+        "font_family": "var(--font-secondary)",
+        "direction": "rtl",
+        "pause_on_hover": true,
+        "speed_desktop": 36,
+        "font_size_desktop": 17,
+        "star_size_desktop": 15,
+        "gap_desktop": 28,
+        "padding_y_desktop": 16,
+        "speed_mobile": 28,
+        "font_size_mobile": 14,
+        "star_size_mobile": 13,
+        "gap_mobile": 18,
+        "padding_y_mobile": 12
+      }
+    },
+    "new_product_grid_8PtALW": {
+      "type": "new-product-grid",
+      "blocks": {
+        "look_KtYwPh": {
+          "type": "look",
+          "settings": {
+            "product": "blue-silk-tuxedo",
+            "hotspot_x": 50,
+            "hotspot_y": 41,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 30
+          }
+        },
+        "look_xmjm8c": {
+          "type": "look",
+          "settings": {
+            "product": "floral-white-top",
+            "hotspot_x": 50,
+            "hotspot_y": 30,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 30
+          }
+        },
+        "look_9hwFJr": {
+          "type": "look",
+          "settings": {
+            "product": "led-high-tops",
+            "hotspot_x": 35,
+            "hotspot_y": 60,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 63
+          }
+        },
+        "look_7ddKnr": {
+          "type": "look",
+          "settings": {
+            "product": "olive-green-jacket",
+            "hotspot_x": 40,
+            "hotspot_y": 41,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 30
+          }
+        },
+        "look_bwzVkQ": {
+          "type": "look",
+          "settings": {
+            "product": "zipped-jacket",
+            "hotspot_x": 50,
+            "hotspot_y": 43,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 55
+          }
+        },
+        "look_cJhekD": {
+          "type": "look",
+          "settings": {
+            "product": "silk-summer-top",
+            "hotspot_x": 50,
+            "hotspot_y": 30,
+            "hotspot_x_mobile": 50,
+            "hotspot_y_mobile": 30
+          }
+        }
+      },
+      "block_order": [
+        "look_KtYwPh",
+        "look_xmjm8c",
+        "look_9hwFJr",
+        "look_7ddKnr",
+        "look_bwzVkQ",
+        "look_cJhekD"
+      ],
+      "name": "New Product Grid",
+      "settings": {
+        "color_scheme": "",
+        "label": "SHOP THE LOOK",
+        "heading": "Loomhaus in the wild",
+        "text": "Tap the + on any look to shop it.",
+        "show_text_mobile": false,
+        "label_font": "var(--font-tertiary)",
+        "heading_font": "var(--font-primary)",
+        "text_font": "var(--font-secondary)",
+        "pill_font": "var(--font-secondary)",
+        "pill_bg": "#ffffff",
+        "pill_color": "#292a26",
+        "hotspot_bg": "#ffffff",
+        "hotspot_color": "#292a26",
+        "popup_bg": "#ffffff",
+        "overlay_color": "#292a26",
+        "overlay_opacity": 55,
+        "popup_title_font": "var(--font-primary)",
+        "popup_body_font": "var(--font-secondary)",
+        "add_label": "Add to cart",
+        "button_style": "primary",
+        "columns_desktop": 3,
+        "gap_desktop": 20,
+        "tile_radius": 16,
+        "header_gap": 40,
+        "label_size": 14,
+        "heading_size": 48,
+        "text_size": 16,
+        "pill_size": 13,
+        "padding_top": 96,
+        "padding_bottom": 96,
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "gap_mobile": 12,
+        "tile_radius_mobile": 14,
+        "header_gap_mobile": 20,
+        "label_size_mobile": 12,
+        "heading_size_mobile": 32,
+        "text_size_mobile": 16,
+        "pill_size_mobile": 11,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "new_featured_product_3EKEaz": {
+      "type": "new-featured-product",
+      "blocks": {
+        "meta_row_kyH8TH": {
+          "type": "meta_row",
+          "settings": {
+            "badge_text": "{{ section.settings.product.metafields.custom.product_badge.value }}",
+            "rating_text": "4.6  (1,240+ Reviews)"
+          }
+        },
+        "title_FrMnmE": {
+          "type": "title",
+          "settings": {}
+        },
+        "price_gN74ng": {
+          "type": "price",
+          "settings": {
+            "tax_note": "MRP inclusive of all taxes"
+          }
+        },
+        "highlight_rRxyXQ": {
+          "type": "highlight",
+          "settings": {
+            "highlight_metaobject": "keeps-its-shape-after-50-washes"
+          }
+        },
+        "variant_picker_RTLFYi": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "buy_buttons_D3cmJ7": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "add_label": "ADD TO CART",
+            "button_style": "primary",
+            "show_buy_now": true,
+            "buy_now_label": "BUY IT NOW"
+          }
+        },
+        "offers_iFtqiG": {
+          "type": "offers",
+          "settings": {
+            "offer_1_prefix": "Get it for",
+            "offer_1_discount": 10,
+            "offer_1_subtitle": "Use code LOOM10 for 10% off",
+            "offer_1_code": "LOOM10",
+            "offer_2_prefix": "Get it for",
+            "offer_2_discount": 15,
+            "offer_2_subtitle": "Buy 2, code LOOM15 for 15% off",
+            "offer_2_code": "LOOM15"
+          }
+        }
+      },
+      "block_order": [
+        "meta_row_kyH8TH",
+        "title_FrMnmE",
+        "price_gN74ng",
+        "highlight_rRxyXQ",
+        "variant_picker_RTLFYi",
+        "buy_buttons_D3cmJ7",
+        "offers_iFtqiG"
+      ],
+      "name": "New Featured Product",
+      "settings": {
+        "color_scheme": "",
+        "product": "classic-varsity-top",
+        "surface_bg": "#e4ded3",
+        "badge_bg": "#777a67",
+        "badge_color": "#ffffff",
+        "save_bg": "#8b4038",
+        "save_color": "#ffffff",
+        "heading_font": "var(--font-primary)",
+        "body_font": "var(--font-secondary)",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 48
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "new_hero_banner_V6W9Yi",
+    "new_marquee_dkmXwa",
+    "new_product_grid_8PtALW",
+    "new_featured_product_3EKEaz"
   ]
 }

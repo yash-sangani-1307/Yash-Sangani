@@ -59,21 +59,47 @@
             "default": "#121212"
           },
           {
+            "type": "header",
+            "content": "Primary button"
+          },
+          {
             "type": "color",
             "id": "button",
-            "label": "t:settings_schema.colors.settings.button_background.label",
+            "label": "Background color",
             "default": "#121212"
           },
           {
             "type": "color",
+            "id": "button_hover",
+            "label": "Hover background color",
+            "default": "#2C2C2C"
+          },
+          {
+            "type": "color",
             "id": "button_label",
-            "label": "t:settings_schema.colors.settings.button_label.label",
+            "label": "Text color",
             "default": "#FFFFFF"
+          },
+          {
+            "type": "header",
+            "content": "Secondary button"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_bg",
+            "label": "Background color",
+            "default": "#E4DED3"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_hover",
+            "label": "Hover background color",
+            "default": "#D6D0C4"
           },
           {
             "type": "color",
             "id": "secondary_button_label",
-            "label": "t:settings_schema.colors.settings.secondary_button_label.label",
+            "label": "Text color",
             "default": "#121212"
           },
           {
@@ -94,9 +120,9 @@
           "primary_button": "button",
           "on_primary_button": "button_label",
           "primary_button_border": "button",
-          "secondary_button": "background",
+          "secondary_button": "secondary_button_bg",
           "on_secondary_button": "secondary_button_label",
-          "secondary_button_border": "secondary_button_label"
+          "secondary_button_border": "secondary_button_bg"
         }
       }
     ]
@@ -143,6 +169,16 @@
         "unit": "%",
         "label": "t:settings_schema.typography.settings.body_scale.label",
         "default": 100
+      },
+      {
+        "type": "header",
+        "content": "Tertiary font"
+      },
+      {
+        "type": "text",
+        "id": "type_tertiary_font",
+        "label": "Tertiary font family",
+        "default": "Lilita One"
       }
     ]
   },
@@ -152,12 +188,32 @@
       {
         "type": "range",
         "id": "page_width",
-        "min": 1000,
-        "max": 1600,
-        "step": 100,
-        "default": 1200,
+        "min": 1100,
+        "max": 1500,
+        "step": 4,
+        "default": 1276,
         "unit": "px",
         "label": "t:settings_schema.layout.settings.page_width.label"
+      },
+      {
+        "type": "range",
+        "id": "page_padding_horizontal",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "default": 24,
+        "unit": "px",
+        "label": "Horizontal padding (Desktop)"
+      },
+      {
+        "type": "range",
+        "id": "page_padding_horizontal_mobile",
+        "min": 0,
+        "max": 48,
+        "step": 2,
+        "default": 16,
+        "unit": "px",
+        "label": "Horizontal padding (Mobile)"
       },
       {
         "type": "range",
