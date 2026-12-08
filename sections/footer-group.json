@@ -62,8 +62,7 @@
         "brand_size_mobile": 26,
         "tagline_size_mobile": 13,
         "heading_size_mobile": 13,
-        "link_size_mobile": 14,
-        "menu_gap_mobile": 32,
+        "link_size_mobile": 15,
         "padding_top_mobile": 36,
         "padding_bottom_mobile": 36
       }

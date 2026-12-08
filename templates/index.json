@@ -9,6 +9,86 @@
  */
 {
   "sections": {
+    "new_featured_product_3EKEaz": {
+      "type": "new-featured-product",
+      "blocks": {
+        "meta_row_kyH8TH": {
+          "type": "meta_row",
+          "settings": {
+            "badge_text": "{{ section.settings.product.metafields.custom.product_badge.value }}",
+            "rating_text": "4.6  (1,240+ Reviews)"
+          }
+        },
+        "title_FrMnmE": {
+          "type": "title",
+          "settings": {}
+        },
+        "price_gN74ng": {
+          "type": "price",
+          "settings": {
+            "tax_note": "MRP inclusive of all taxes"
+          }
+        },
+        "highlight_rRxyXQ": {
+          "type": "highlight",
+          "settings": {
+            "highlight_metaobject": "keeps-its-shape-after-50-washes"
+          }
+        },
+        "variant_picker_RTLFYi": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "buy_buttons_D3cmJ7": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "add_label": "ADD TO CART",
+            "button_style": "primary",
+            "show_buy_now": true,
+            "buy_now_label": "BUY IT NOW"
+          }
+        },
+        "offers_iFtqiG": {
+          "type": "offers",
+          "settings": {
+            "offer_1_prefix": "Get it for",
+            "offer_1_discount": 10,
+            "offer_1_subtitle": "Use code LOOM10 for 10% off",
+            "offer_1_code": "LOOM10",
+            "offer_2_prefix": "Get it for",
+            "offer_2_discount": 15,
+            "offer_2_subtitle": "Buy 2, code LOOM15 for 15% off",
+            "offer_2_code": "LOOM15"
+          }
+        }
+      },
+      "block_order": [
+        "meta_row_kyH8TH",
+        "title_FrMnmE",
+        "price_gN74ng",
+        "highlight_rRxyXQ",
+        "variant_picker_RTLFYi",
+        "buy_buttons_D3cmJ7",
+        "offers_iFtqiG"
+      ],
+      "name": "New Featured Product",
+      "settings": {
+        "color_scheme": "",
+        "product": "classic-varsity-top",
+        "surface_bg": "#e4ded3",
+        "badge_bg": "#777a67",
+        "badge_color": "#ffffff",
+        "save_bg": "#8b4038",
+        "save_color": "#ffffff",
+        "heading_font": "var(--font-primary)",
+        "body_font": "var(--font-secondary)",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 48
+      }
+    },
     "new_hero_banner_V6W9Yi": {
       "type": "new-hero-banner",
       "blocks": {
@@ -309,6 +389,7 @@
     }
   },
   "order": [
+    "new_featured_product_3EKEaz",
     "new_hero_banner_V6W9Yi",
     "new_marquee_dkmXwa",
     "new_product_grid_8PtALW"

@@ -1,0 +1,606 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme.settings
+  assign fp_bg = scheme.background
+  assign fp_color = scheme.text
+
+  assign buy_block = section.blocks | where: 'type', 'buy_buttons' | first
+  assign btn_style = buy_block.settings.button_style | default: 'primary'
+  if btn_style == 'secondary'
+    assign btn_bg = scheme.secondary_button_bg | default: scheme.background
+    assign btn_hover = scheme.secondary_button_hover | default: btn_bg
+    assign btn_color = scheme.secondary_button_label
+  else
+    assign btn_bg = scheme.button
+    assign btn_hover = scheme.button_hover | default: btn_bg
+    assign btn_color = scheme.button_label
+  endif
+
+  assign product = section.settings.product
+  assign current_variant = product.selected_or_first_available_variant
+  assign save_percent = 0
+  if current_variant != blank and current_variant.compare_at_price > current_variant.price
+    assign diff = current_variant.compare_at_price | minus: current_variant.price
+    assign save_percent = diff | times: 100.0 | divided_by: current_variant.compare_at_price | round
+  endif
+
+  assign border_soft = fp_color | color_modify: 'alpha', 0.22
+-%}
+
+{{ 'new-featured-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'new-featured-product.js' | asset_url }}" defer="defer"></script>
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --lh-fp-bg: {{ fp_bg }};
+    --lh-fp-color: {{ fp_color }};
+    --lh-fp-border: {{ border_soft }};
+    --lh-fp-surface: {{ section.settings.surface_bg }};
+    --lh-fp-badge-bg: {{ section.settings.badge_bg }};
+    --lh-fp-badge-color: {{ section.settings.badge_color }};
+    --lh-fp-save-bg: {{ section.settings.save_bg }};
+    --lh-fp-save-color: {{ section.settings.save_color }};
+    --lh-fp-btn-bg: {{ btn_bg }};
+    --lh-fp-btn-hover-bg: {{ btn_hover }};
+    --lh-fp-btn-color: {{ btn_color }};
+
+    --lh-fp-heading-font: {{ section.settings.heading_font }};
+    --lh-fp-body-font: {{ section.settings.body_font }};
+    --lh-fp-pt: {{ section.settings.padding_top }}px;
+    --lh-fp-pb: {{ section.settings.padding_bottom }}px;
+    --lh-fp-pt-mobile: {{ section.settings.padding_top_mobile }}px;
+    --lh-fp-pb-mobile: {{ section.settings.padding_bottom_mobile }}px;
+  }
+</style>
+
+<section
+  class="lh-fp"
+  data-lh-fp
+  data-section-id="{{ section.id }}"
+  data-money-format="{{ shop.money_format | escape }}"
+>
+  <div class="lh-fp__container page-width">
+    {%- if product != blank -%}
+      <div class="lh-fp__grid">
+        <!-- Left: Gallery -->
+        <div class="lh-fp__gallery" data-lh-fp-gallery>
+          <div class="lh-fp__main-wrap">
+            <div class="lh-fp__slides" data-lh-fp-slides>
+              {%- if product.media.size > 0 -%}
+                {%- for media in product.media -%}
+                  <div
+                    class="lh-fp__slide{% if forloop.first %} is-active{% endif %}"
+                    data-lh-fp-slide
+                    data-index="{{ forloop.index0 }}"
+                    data-media-id="{{ media.id }}"
+                  >
+                    {{
+                      media
+                      | image_url: width: 1100
+                      | image_tag:
+                        class: 'lh-fp__main-img',
+                        loading: 'eager',
+                        widths: '400, 600, 800, 1100',
+                        sizes: '(min-width: 768px) 50vw, 100vw',
+                        alt: media.alt | default: product.title
+                    }}
+                  </div>
+                {%- endfor -%}
+              {%- else -%}
+                <div class="lh-fp__slide is-active" data-lh-fp-slide data-index="0">
+                  {{ 'product-1' | placeholder_svg_tag: 'lh-fp__main-img lh-fp__main-img--placeholder' }}
+                </div>
+              {%- endif -%}
+            </div>
+
+            {%- if product.media.size > 1 -%}
+              <button type="button" class="lh-fp__nav lh-fp__nav--prev" data-lh-fp-prev aria-label="Previous image">
+               <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 1L1 6L6 11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</svg>
+
+              </button>
+              <button type="button" class="lh-fp__nav lh-fp__nav--next" data-lh-fp-next aria-label="Next image">
+                <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 1L6 6L1 11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</svg>
+
+              </button>
+            {%- endif -%}
+          </div>
+
+          {%- if product.media.size > 1 -%}
+            <div class="lh-fp__thumbs" role="tablist" aria-label="Product thumbnails">
+              {%- for media in product.media -%}
+                <button
+                  type="button"
+                  class="lh-fp__thumb{% if forloop.first %} is-active{% endif %}"
+                  data-lh-fp-thumb
+                  data-index="{{ forloop.index0 }}"
+                  aria-label="View image {{ forloop.index }}"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                >
+                  {{
+                    media
+                    | image_url: width: 220
+                    | image_tag:
+                      class: 'lh-fp__thumb-img',
+                      loading: 'lazy',
+                      alt: media.alt | default: product.title
+                  }}
+                </button>
+              {%- endfor -%}
+            </div>
+
+            <div class="lh-fp__dots" aria-label="Gallery pagination">
+              {%- for media in product.media -%}
+                <button
+                  type="button"
+                  class="lh-fp__dot{% if forloop.first %} is-active{% endif %}"
+                  data-lh-fp-dot
+                  data-index="{{ forloop.index0 }}"
+                  aria-label="Go to image {{ forloop.index }}"
+                ></button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <!-- Right: Product Info Blocks -->
+        <div class="lh-fp__info">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'meta_row' -%}
+                {%- if block.settings.badge_text != blank or block.settings.rating_text != blank -%}
+                  <div class="lh-fp__meta-row" {{ block.shopify_attributes }}>
+                    {%- if block.settings.badge_text != blank -%}
+                      <span class="lh-fp__badge">{{ block.settings.badge_text | escape }}</span>
+                    {%- endif -%}
+                    {%- if block.settings.rating_text != blank -%}
+                      <div class="lh-fp__rating">
+                        <span class="lh-fp__star" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.5 0L9.825 4.725L15 5.475L11.25 9.15L12.15 14.25L7.5 11.85L2.85 14.25L3.75 9.15L0 5.475L5.175 4.725L7.5 0Z" fill="currentColor"/>
+</svg>
+</span>
+                        <span>{{ block.settings.rating_text | escape }}</span>
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+              {%- when 'title' -%}
+                <h2 class="lh-fp__title" {{ block.shopify_attributes }}>{{ product.title | escape }}</h2>
+
+              {%- when 'price' -%}
+                <div {{ block.shopify_attributes }}>
+                  <div class="lh-fp__price-row">
+                    <span class="lh-fp__price" data-lh-fp-price>{{ current_variant.price | money }}</span>
+                    <span
+                      class="lh-fp__compare"
+                      data-lh-fp-compare
+                      {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+                    >
+                      {{ current_variant.compare_at_price | money }}
+                    </span>
+                    <span
+                      class="lh-fp__save"
+                      data-lh-fp-save
+                      {% unless save_percent > 0 %}hidden{% endunless %}
+                    >
+                      SAVE {{ save_percent }}%
+                    </span>
+                  </div>
+                  {%- if block.settings.tax_note != blank -%}
+                    <p class="lh-fp__tax-note">{{ block.settings.tax_note | escape }}</p>
+                  {%- endif -%}
+                </div>
+
+              {%- when 'highlight' -%}
+                {%- assign hl_obj = block.settings.highlight_metaobject -%}
+                {%- if hl_obj != blank -%}
+                  {%- assign hl_title = hl_obj.title.value -%}
+                  {%- assign hl_subtitle = hl_obj.subtitle.value -%}
+                  {%- if hl_title != blank or hl_subtitle != blank -%}
+                    <div class="lh-fp__highlight" {{ block.shopify_attributes }}>
+                      <span class="lh-fp__highlight-icon" aria-hidden="true">
+                        <svg width="15" height="11" viewBox="0 0 15 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1.19995 5.69995L5.19995 9.69995L13.2 1.19995" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                        </svg>
+
+                      </span>
+                      <div class="lh-fp__highlight-copy">
+                        {%- if hl_title != blank -%}
+                          <p class="lh-fp__highlight-title">{{ hl_title | escape }}</p>
+                        {%- endif -%}
+                        {%- if hl_subtitle != blank -%}
+                          <p class="lh-fp__highlight-sub">{{ hl_subtitle | escape }}</p>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+
+              {%- when 'variant_picker' -%}
+                {%- unless product.has_only_default_variant -%}
+                  <div class="lh-fp__options" {{ block.shopify_attributes }}>
+                    {%- for option in product.options_with_values -%}
+                      {%- assign opt_down = option.name | downcase -%}
+                      {%- assign is_color = false -%}
+                      {%- if opt_down == 'color' or opt_down == 'colour' -%}
+                        {%- assign is_color = true -%}
+                      {%- endif -%}
+
+                      <div class="lh-fp__option{% if is_color %} lh-fp__option--color{% endif %}" data-lh-fp-option-group data-index="{{ forloop.index0 }}">
+                        <div class="lh-fp__option-label">
+                          {%- if is_color -%}
+                            {{ option.name | upcase }}: <span data-lh-fp-selected-label="{{ forloop.index0 }}">{{ option.selected_value | upcase }}</span>
+                          {%- else -%}
+                            SELECT {{ option.name | upcase }}
+                          {%- endif -%}
+                        </div>
+
+                        {%- if is_color -%}
+                          <div class="lh-fp__swatches" role="group" aria-label="{{ option.name | escape }}">
+                            {%- for value in option.values -%}
+                              {%- assign swatch_color = value.swatch.color | default: value | downcase -%}
+                              <button
+                                type="button"
+                                class="lh-fp__swatch{% if option.selected_value == value %} is-active{% endif %}"
+                                data-lh-fp-option
+                                data-index="{{ forloop.parentloop.index0 }}"
+                                data-value="{{ value | escape }}"
+                                aria-label="{{ option.name | escape }}: {{ value | escape }}"
+                                aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}"
+                              >
+                                <span class="lh-fp__swatch-fill" style="background: {{ swatch_color }};"></span>
+                              </button>
+                            {%- endfor -%}
+                          </div>
+                        {%- else -%}
+                          <div class="lh-fp__pills" role="group" aria-label="{{ option.name | escape }}">
+                            {%- for value in option.values -%}
+                              {%- liquid
+                                assign opt_idx = forloop.parentloop.index0
+                                assign ribbon_text = ''
+                                for v in product.variants
+                                  assign matches = true
+                                  for opt_val in v.options
+                                    assign i0 = forloop.index0
+                                    if i0 == opt_idx
+                                      if opt_val != value
+                                        assign matches = false
+                                        break
+                                      endif
+                                    else
+                                      if opt_val != current_variant.options[i0]
+                                        assign matches = false
+                                        break
+                                      endif
+                                    endif
+                                  endfor
+                                  if matches and v.metafields.custom.variant_badge != blank
+                                    assign ribbon_text = v.metafields.custom.variant_badge.value
+                                    break
+                                  endif
+                                endfor
+                              -%}
+                              <button
+                                type="button"
+                                class="lh-fp__pill{% if option.selected_value == value %} is-active{% endif %}"
+                                data-lh-fp-option
+                                data-index="{{ opt_idx }}"
+                                data-value="{{ value | escape }}"
+                                aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}"
+                              >
+                                <span
+                                  class="lh-fp__ribbon"
+                                  data-lh-fp-ribbon
+                                  {% if ribbon_text == blank %}hidden{% endif %}
+                                >
+                                  {{ ribbon_text | escape }}
+                                </span>
+                                <span>{{ value | escape }}</span>
+                              </button>
+                            {%- endfor -%}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                {%- endunless -%}
+
+              {%- when 'buy_buttons' -%}
+                <div {{ block.shopify_attributes }}>
+                  <p class="lh-fp__error" data-lh-fp-error role="alert" hidden></p>
+
+                  <div class="lh-fp__buy-row">
+                    {%- if block.settings.show_quantity -%}
+                      <div class="lh-fp__qty">
+                        <button type="button" class="lh-fp__qty-btn" data-lh-fp-qty-dec aria-label="Decrease quantity">&minus;</button>
+                        <span class="lh-fp__qty-val" data-lh-fp-qty-val>01</span>
+                        <button type="button" class="lh-fp__qty-btn" data-lh-fp-qty-inc aria-label="Increase quantity">+</button>
+                      </div>
+                    {%- endif -%}
+
+                    <button
+                      type="button"
+                      class="lh-fp__add"
+                      data-lh-fp-add
+                      {% unless current_variant.available %}disabled{% endunless %}
+                    >
+                      <span data-lh-fp-add-label>
+                        {%- if current_variant.available -%}
+                          {{ block.settings.add_label | escape }}
+                        {%- else -%}
+                          Sold out
+                        {%- endif -%}
+                      </span>
+                      <svg width="19" height="12" viewBox="0 0 19 12" fill="none" aria-hidden="true" focusable="false">
+                        <path d="M0 5.79999H18M13 10.8L18 5.79999L13 0.799988" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                      </svg>
+                    </button>
+                  </div>
+
+                  {%- if block.settings.show_buy_now -%}
+                    <button
+                      type="button"
+                      class="lh-fp__buy-now"
+                      data-lh-fp-buy-now
+                      {% unless current_variant.available %}disabled{% endunless %}
+                    >
+                      {{ block.settings.buy_now_label | escape }}
+                    </button>
+                  {%- endif -%}
+                </div>
+
+              {%- when 'offers' -%}
+                <div class="lh-fp__offers" {{ block.shopify_attributes }}>
+                  {%- if block.settings.offer_1_prefix != blank or block.settings.offer_1_subtitle != blank -%}
+                    {%- liquid
+                      assign pct_1 = block.settings.offer_1_discount | default: 0
+                      assign mult_1 = 100 | minus: pct_1
+                      assign cents_1 = current_variant.price | times: mult_1 | divided_by: 100.0 | round
+                    -%}
+                    <div class="lh-fp__offer" data-lh-fp-offer data-discount="{{ pct_1 }}">
+                      <svg class="lh-fp__offer-border" aria-hidden="true"><rect /></svg>
+                      <span class="lh-fp__offer-icon" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24 13C24 19.0751 19.0751 24 13 24C6.92487 24 2 19.0751 2 13C2 6.92487 6.92487 2 13 2C19.0751 2 24 6.92487 24 13Z" stroke-width="1.6" stroke="#292A26"/>
+                            <path d="M9 17L17 9" stroke-width="1.6" stroke-linecap="round" stroke="#292A26"/>
+                            <path d="M9.5001 10.9001C10.2733 10.9001 10.9001 10.2733 10.9001 9.5001C10.9001 8.7269 10.2733 8.1001 9.5001 8.1001C8.7269 8.1001 8.1001 8.7269 8.1001 9.5001C8.1001 10.2733 8.7269 10.9001 9.5001 10.9001Z" fill="#292A26"/>
+                            <path d="M16.5001 17.9001C17.2733 17.9001 17.9001 17.2733 17.9001 16.5001C17.9001 15.7269 17.2733 15.1001 16.5001 15.1001C15.7269 15.1001 15.1001 15.7269 15.1001 16.5001C15.1001 17.2733 15.7269 17.9001 16.5001 17.9001Z" fill="#292A26"/>
+                            </svg>
+
+                      </span>
+                      <div class="lh-fp__offer-copy">
+                        <p class="lh-fp__offer-title">
+                          {{ block.settings.offer_1_prefix | escape }}
+                          <span data-lh-fp-offer-price>{{ cents_1 | money }}</span>
+                        </p>
+                        {%- if block.settings.offer_1_subtitle != blank -%}
+                          <p class="lh-fp__offer-sub">{{ block.settings.offer_1_subtitle | escape }}</p>
+                        {%- endif -%}
+                      </div>
+                      {%- if block.settings.offer_1_code != blank -%}
+                        <button
+                          type="button"
+                          class="lh-fp__copy"
+                          data-lh-fp-copy="{{ block.settings.offer_1_code | escape }}"
+                          aria-label="Copy code {{ block.settings.offer_1_code | escape }}"
+                        >
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 6H15C16.1046 6 17 6.89543 17 8V15C17 16.1046 16.1046 17 15 17H8C6.89543 17 6 16.1046 6 15V8C6 6.89543 6.89543 6 8 6Z" stroke-width="1.5" stroke="#292A26"/>
+<path d="M13 3H5C3.9 3 3 3.9 3 5V13" stroke-width="1.5" stroke-linecap="round" stroke="#292A26"/>
+</svg>
+
+                          <span class="lh-fp__copied-tag">Copied</span>
+                        </button>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.offer_2_prefix != blank or block.settings.offer_2_subtitle != blank -%}
+                    {%- liquid
+                      assign pct_2 = block.settings.offer_2_discount | default: 0
+                      assign mult_2 = 100 | minus: pct_2
+                      assign cents_2 = current_variant.price | times: mult_2 | divided_by: 100.0 | round
+                    -%}
+                    <div class="lh-fp__offer" data-lh-fp-offer data-discount="{{ pct_2 }}">
+                      <svg class="lh-fp__offer-border" aria-hidden="true"><rect /></svg>
+                      <span class="lh-fp__offer-icon" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M24 13C24 19.0751 19.0751 24 13 24C6.92487 24 2 19.0751 2 13C2 6.92487 6.92487 2 13 2C19.0751 2 24 6.92487 24 13Z" stroke-width="1.6" stroke="#292A26"/>
+                      <path d="M9 17L17 9" stroke-width="1.6" stroke-linecap="round" stroke="#292A26"/>
+                      <path d="M9.5001 10.9001C10.2733 10.9001 10.9001 10.2733 10.9001 9.5001C10.9001 8.7269 10.2733 8.1001 9.5001 8.1001C8.7269 8.1001 8.1001 8.7269 8.1001 9.5001C8.1001 10.2733 8.7269 10.9001 9.5001 10.9001Z" fill="#292A26"/>
+                      <path d="M16.5001 17.9001C17.2733 17.9001 17.9001 17.2733 17.9001 16.5001C17.9001 15.7269 17.2733 15.1001 16.5001 15.1001C15.7269 15.1001 15.1001 15.7269 15.1001 16.5001C15.1001 17.2733 15.7269 17.9001 16.5001 17.9001Z" fill="#292A26"/>
+                      </svg>
+                      </span>
+                      <div class="lh-fp__offer-copy">
+                        <p class="lh-fp__offer-title">
+                          {{ block.settings.offer_2_prefix | escape }}
+                          <span data-lh-fp-offer-price>{{ cents_2 | money }}</span>
+                        </p>
+                        {%- if block.settings.offer_2_subtitle != blank -%}
+                          <p class="lh-fp__offer-sub">{{ block.settings.offer_2_subtitle | escape }}</p>
+                        {%- endif -%}
+                      </div>
+                      {%- if block.settings.offer_2_code != blank -%}
+                        <button
+                          type="button"
+                          class="lh-fp__copy"
+                          data-lh-fp-copy="{{ block.settings.offer_2_code | escape }}"
+                          aria-label="Copy code {{ block.settings.offer_2_code | escape }}"
+                        >
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 6H15C16.1046 6 17 6.89543 17 8V15C17 16.1046 16.1046 17 15 17H8C6.89543 17 6 16.1046 6 15V8C6 6.89543 6.89543 6 8 6Z" stroke-width="1.5" stroke="#292A26"/>
+<path d="M13 3H5C3.9 3 3 3.9 3 5V13" stroke-width="1.5" stroke-linecap="round" stroke="#292A26"/>
+</svg>
+
+                          <span class="lh-fp__copied-tag">Copied</span>
+                        </button>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <script type="application/json" data-lh-fp-data>
+        {
+          "selectedId": {{ current_variant.id | json }},
+          "variants": [
+            {%- for variant in product.variants -%}
+              {
+                "id": {{ variant.id }},
+                "options": {{ variant.options | json }},
+                "available": {{ variant.available | json }},
+                "price": {{ variant.price }},
+                "compare_at_price": {{ variant.compare_at_price | default: 0 }},
+                "media_id": {{ variant.featured_media.id | default: 0 }},
+                "badge": {{ variant.metafields.custom.variant_badge.value | default: '' | json }}
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        }
+      </script>
+    {%- else -%}
+      <p class="lh-fp__empty">Select a product in the section settings.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "New Featured Product",
+  "tag": "div",
+  "class": "section-new-featured-product",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 10,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "surface_bg", "label": "Highlight & pill background", "default": "#EAE5DB" },
+    { "type": "color", "id": "badge_bg", "label": "Badge & ribbon background", "default": "#777A67" },
+    { "type": "color", "id": "badge_color", "label": "Badge & ribbon text", "default": "#FFFFFF" },
+    { "type": "color", "id": "save_bg", "label": "Save badge background", "default": "#8E3B2E" },
+    { "type": "color", "id": "save_color", "label": "Save badge text", "default": "#FFFFFF" },
+    { "type": "header", "content": "Typography" },
+    {
+      "type": "select", "id": "heading_font", "label": "Heading font family",
+      "options": [
+        { "value": "var(--font-primary)", "label": "Primary" },
+        { "value": "var(--font-secondary)", "label": "Secondary" },
+        { "value": "var(--font-tertiary)", "label": "Tertiary" }
+      ],
+      "default": "var(--font-primary)"
+    },
+    {
+      "type": "select", "id": "body_font", "label": "Body font family",
+      "options": [
+        { "value": "var(--font-primary)", "label": "Primary" },
+        { "value": "var(--font-secondary)", "label": "Secondary" },
+        { "value": "var(--font-tertiary)", "label": "Tertiary" }
+      ],
+      "default": "var(--font-secondary)"
+    },
+    { "type": "header", "content": "Desktop" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "header", "content": "Mobile" },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "blocks": [
+    {
+      "type": "meta_row",
+      "name": "Badge & rating",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "badge_text", "label": "Badge text", "default": "Loomhaus #1 Everyday Top" },
+        { "type": "text", "id": "rating_text", "label": "Rating text", "default": "4.6 (1,240+ Reviews)" }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Product title",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "price",
+      "name": "Price & tax note",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "tax_note", "label": "Tax note", "default": "MRP inclusive of all taxes" }
+      ]
+    },
+    {
+      "type": "highlight",
+      "name": "Highlight box",
+      "limit": 1,
+      "settings": [
+        { "type": "metaobject", "id": "highlight_metaobject", "label": "Product highlight metaobject", "metaobject_type": "product_highlight" }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+        { "type": "text", "id": "add_label", "label": "Add to cart label", "default": "ADD TO CART" },
+        {
+          "type": "select", "id": "button_style", "label": "Add to cart button",
+          "options": [
+            { "value": "primary", "label": "Primary" },
+            { "value": "secondary", "label": "Secondary" }
+          ],
+          "default": "primary"
+        },
+        { "type": "checkbox", "id": "show_buy_now", "label": "Show Buy it now button", "default": true },
+        { "type": "text", "id": "buy_now_label", "label": "Buy now label", "default": "BUY IT NOW" }
+      ]
+    },
+    {
+      "type": "offers",
+      "name": "Offer cards",
+      "limit": 1,
+      "settings": [
+        { "type": "header", "content": "Offer 1" },
+        { "type": "text", "id": "offer_1_prefix", "label": "Prefix text", "default": "Get it for" },
+        { "type": "range", "id": "offer_1_discount", "label": "Discount percentage", "min": 1, "max": 80, "step": 1, "unit": "%", "default": 10 },
+        { "type": "text", "id": "offer_1_subtitle", "label": "Subtitle", "default": "Use code LOOM10 for 10% off" },
+        { "type": "text", "id": "offer_1_code", "label": "Promo code to copy", "default": "LOOM10" },
+        { "type": "header", "content": "Offer 2" },
+        { "type": "text", "id": "offer_2_prefix", "label": "Prefix text", "default": "Get it for" },
+        { "type": "range", "id": "offer_2_discount", "label": "Discount percentage", "min": 1, "max": 80, "step": 1, "unit": "%", "default": 15 },
+        { "type": "text", "id": "offer_2_subtitle", "label": "Subtitle", "default": "Buy 2, code LOOM15 for 15% off" },
+        { "type": "text", "id": "offer_2_code", "label": "Promo code to copy", "default": "LOOM15" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Featured Product",
+      "blocks": [
+        { "type": "meta_row" },
+        { "type": "title" },
+        { "type": "price" },
+        { "type": "highlight" },
+        { "type": "variant_picker" },
+        { "type": "buy_buttons" },
+        { "type": "offers" }
+      ]
+    }
+  ]
+}
+{% endschema %}
