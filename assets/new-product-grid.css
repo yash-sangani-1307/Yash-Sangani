@@ -102,15 +102,16 @@
   justify-content: center;
   background: var(--lh-pg-hotspot-bg);
   color: var(--lh-pg-hotspot-color);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  box-shadow: 0px 2px 8px 0px #0000002E;
   cursor: pointer;
   transform: translate(-50%, -50%);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   outline: none;
 }
 
+.lh-pg__tile:hover .lh-pg__hotspot,
 .lh-pg__hotspot:hover {
-  transform: translate(-50%, -50%) scale(1.12);
+  transform: translate(-50%, -50%) scale(1.18);
 }
 
 /* Pill */

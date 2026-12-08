@@ -97,7 +97,9 @@
     }
 
     isAutoAddedItem(item) {
-      return Boolean(item && item.properties && item.properties._lh_auto_added === 'true');
+      return Boolean(
+        item && item.properties && (item.properties._lh_auto_added === 'true' || item.properties['Auto-Added'])
+      );
     }
 
     isTriggerItem(item) {
@@ -139,7 +141,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
-              items: [{ id: this.autoVariantId, quantity: 1, properties: { _lh_auto_added: 'true' } }]
+              items: [{ id: this.autoVariantId, quantity: 1, properties: { 'Auto-Added': 'Yes' } }]
             })
           });
           if (res.ok) {
@@ -248,25 +250,30 @@
     }
 
     open() {
+      clearTimeout(this.closeTimer);
       this.fetchAndSync();
       this.lastFocus = document.activeElement;
       this.el.hidden = false;
       document.documentElement.style.overflow = 'hidden';
+      void this.panel.offsetWidth;
       requestAnimationFrame(() => {
-        this.el.classList.add('is-open');
-        this.panel.focus();
+        requestAnimationFrame(() => {
+          this.el.classList.add('is-open');
+          this.panel.focus({ preventScroll: true });
+        });
       });
       document.addEventListener('keydown', this.onKeydown);
     }
 
     close() {
       if (this.el.hidden) return;
+      clearTimeout(this.closeTimer);
       this.el.classList.remove('is-open');
       document.removeEventListener('keydown', this.onKeydown);
       document.documentElement.style.overflow = '';
-      setTimeout(() => {
+      this.closeTimer = setTimeout(() => {
         this.el.hidden = true;
-      }, 280);
+      }, 320);
       if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus();
     }
 

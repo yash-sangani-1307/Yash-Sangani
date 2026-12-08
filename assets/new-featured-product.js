@@ -50,6 +50,7 @@
         price: section.querySelector('[data-lh-fp-price]'),
         compare: section.querySelector('[data-lh-fp-compare]'),
         save: section.querySelector('[data-lh-fp-save]'),
+        qtyDec: section.querySelector('[data-lh-fp-qty-dec]'),
         qtyVal: section.querySelector('[data-lh-fp-qty-val]'),
         error: section.querySelector('[data-lh-fp-error]'),
         add: section.querySelector('[data-lh-fp-add]'),
@@ -188,6 +189,9 @@
       if (this.els.qtyVal) {
         this.els.qtyVal.textContent = this.qty < 10 ? '0' + this.qty : String(this.qty);
       }
+      if (this.els.qtyDec) {
+        this.els.qtyDec.disabled = this.qty <= 1;
+      }
     }
 
     selectOption(index, value) {
@@ -244,13 +248,15 @@
       });
 
       this.section.querySelectorAll('.lh-fp__pill[data-lh-fp-option]').forEach((btn) => {
-        const ribbon = btn.querySelector('[data-lh-fp-ribbon]');
-        if (!ribbon) return;
         const optIndex = Number(btn.dataset.index);
         const optVal = btn.dataset.value;
         const match = this.data.variants.find((v) =>
           v.options.every((o, i) => (i === optIndex ? o === optVal : o === this.selected[i]))
         );
+        btn.disabled = !(match && match.available);
+
+        const ribbon = btn.querySelector('[data-lh-fp-ribbon]');
+        if (!ribbon) return;
         const badgeText = match && match.badge ? match.badge : '';
         ribbon.textContent = badgeText;
         ribbon.hidden = !badgeText;
@@ -276,7 +282,7 @@
       }
       btn.classList.add('is-copied');
       clearTimeout(btn._copiedTimer);
-      btn._copiedTimer = setTimeout(() => btn.classList.remove('is-copied'), 1500);
+      btn._copiedTimer = setTimeout(() => btn.classList.remove('is-copied'), 2000);
     }
 
     showError(msg) {
@@ -302,10 +308,30 @@
       if (activeBtn) activeBtn.classList.add('is-loading');
 
       try {
+        const itemsToAdd = [{ id: variant.id, quantity: this.qty }];
+
+        if (goToCheckout) {
+          const optsLower = variant.options.map((o) => String(o).trim().toLowerCase());
+          const isBlackM = optsLower.includes('black') && optsLower.includes('m');
+          const drawerEl = document.querySelector('[data-lh-cart-drawer]');
+          const autoVariantId = drawerEl ? Number(drawerEl.dataset.autoVariantId) : 0;
+
+          if (isBlackM && autoVariantId) {
+            const existingCartRes = await fetch(cartRoute('cart.js'), { headers: { Accept: 'application/json' } });
+            const existingCart = existingCartRes.ok ? await existingCartRes.json() : { items: [] };
+            const hasAuto = existingCart.items.some(
+              (item) => item.properties && (item.properties._lh_auto_added === 'true' || item.properties['Auto-Added'])
+            );
+            if (!hasAuto) {
+              itemsToAdd.push({ id: autoVariantId, quantity: 1, properties: { 'Auto-Added': 'Yes' } });
+            }
+          }
+        }
+
         const res = await fetch(cartRoute('cart/add.js'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ items: [{ id: variant.id, quantity: this.qty }] })
+          body: JSON.stringify({ items: itemsToAdd })
         });
         const data = await res.json();
         if (!res.ok) {

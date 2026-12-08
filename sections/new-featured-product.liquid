@@ -80,7 +80,7 @@
                         class: 'lh-fp__main-img',
                         loading: 'eager',
                         widths: '400, 600, 800, 1100',
-                        sizes: '(min-width: 768px) 50vw, 100vw',
+                        sizes: '(min-width: 992px) 50vw, 100vw',
                         alt: media.alt | default: product.title
                     }}
                   </div>
@@ -262,6 +262,7 @@
                               {%- liquid
                                 assign opt_idx = forloop.parentloop.index0
                                 assign ribbon_text = ''
+                                assign pill_available = false
                                 for v in product.variants
                                   assign matches = true
                                   for opt_val in v.options
@@ -278,9 +279,13 @@
                                       endif
                                     endif
                                   endfor
-                                  if matches and v.metafields.custom.variant_badge != blank
-                                    assign ribbon_text = v.metafields.custom.variant_badge.value
-                                    break
+                                  if matches
+                                    if v.available
+                                      assign pill_available = true
+                                    endif
+                                    if v.metafields.custom.variant_badge != blank and ribbon_text == blank
+                                      assign ribbon_text = v.metafields.custom.variant_badge.value
+                                    endif
                                   endif
                                 endfor
                               -%}
@@ -291,6 +296,7 @@
                                 data-index="{{ opt_idx }}"
                                 data-value="{{ value | escape }}"
                                 aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}"
+                                {% unless pill_available %}disabled{% endunless %}
                               >
                                 <span
                                   class="lh-fp__ribbon"
@@ -316,7 +322,7 @@
                   <div class="lh-fp__buy-row">
                     {%- if block.settings.show_quantity -%}
                       <div class="lh-fp__qty">
-                        <button type="button" class="lh-fp__qty-btn" data-lh-fp-qty-dec aria-label="Decrease quantity">&minus;</button>
+                        <button type="button" class="lh-fp__qty-btn" data-lh-fp-qty-dec aria-label="Decrease quantity" disabled>&minus;</button>
                         <span class="lh-fp__qty-val" data-lh-fp-qty-val>01</span>
                         <button type="button" class="lh-fp__qty-btn" data-lh-fp-qty-inc aria-label="Increase quantity">+</button>
                       </div>

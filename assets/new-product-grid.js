@@ -169,24 +169,29 @@
       this.renderOptions();
       this.update();
 
+      clearTimeout(this.closeTimer);
       this.lastFocus = trigger || document.activeElement;
       this.dialog.style.transition = '';
       this.dialog.style.transform = '';
       this.modal.hidden = false;
       document.documentElement.style.overflow = 'hidden';
+      void this.dialog.offsetWidth;
       requestAnimationFrame(() => {
-        this.modal.classList.add('is-open');
-        this.dialog.focus();
+        requestAnimationFrame(() => {
+          this.modal.classList.add('is-open');
+          this.dialog.focus({ preventScroll: true });
+        });
       });
       document.addEventListener('keydown', this.onKeydown);
     }
 
     close() {
       if (this.modal.hidden) return;
+      clearTimeout(this.closeTimer);
       this.modal.classList.remove('is-open');
       document.removeEventListener('keydown', this.onKeydown);
       document.documentElement.style.overflow = '';
-      setTimeout(() => {
+      this.closeTimer = setTimeout(() => {
         this.modal.hidden = true;
       }, 300);
       if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus();
